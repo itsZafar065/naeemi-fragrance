@@ -3,16 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-      {
-        protocol: "http",
-        hostname: "**",
-      },
-    ],
+    remotePatterns: [],
   },
   async headers() {
     const securityHeaders = [
@@ -29,12 +20,20 @@ const nextConfig: NextConfig = {
         value: "max-age=31536000; includeSubDomains",
       },
       {
+        key: "Referrer-Policy",
+        value: "strict-origin-when-cross-origin",
+      },
+      {
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=()",
+      },
+      {
         key: "Content-Security-Policy",
         value: [
           "default-src 'self'",
           "script-src 'self' 'unsafe-inline'",
           "style-src 'self' 'unsafe-inline'",
-          "img-src 'self' data: blob:",
+          "img-src 'self' data: blob: https:",
           "font-src 'self'",
           "connect-src 'self' https://*.pusher.com wss://*.pusher.com",
           "frame-ancestors 'none'",

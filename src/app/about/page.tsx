@@ -1,195 +1,212 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Sparkles, Award, ShieldCheck, HeartHandshake, ArrowRight, User, BookOpen, Quote } from "lucide-react";
+import { Award, ShieldCheck, HeartHandshake, ArrowRight, User, BookOpen, Quote, Crown } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <div className="max-w-5xl mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-16 text-stone-850 animate-fadeIn mt-4">
+    <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-16 text-[#1c1917] animate-fadeIn">
       
-      {/* HERO SECTION: Spiritual Leader & Legacy */}
-      <section className="relative overflow-hidden rounded-[40px] border border-amber-500/20 bg-gradient-to-b from-amber-50/50 via-stone-50/30 to-white p-6 md:p-10 shadow-md">
-        {/* Background glow effects */}
-        <div className="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* 1. HERO SECTION: Spiritual Leader & Legacy */}
+      <section className="relative overflow-hidden rounded-3xl border border-[#b88e38]/30 bg-gradient-to-b from-white via-[#faf8f5] to-[#f5efe6] p-8 sm:p-12 lg:p-14 shadow-xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(ellipse_at_top_right,rgba(184,142,56,0.15)_0%,transparent_70%)] pointer-events-none" />
 
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-extrabold tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5 fill-amber-600/30 text-amber-600 animate-pulse" />
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#b88e38]/30 text-[#8c671d] text-[10px] font-bold tracking-[0.25em] uppercase font-royal shadow-xs">
+            <Crown className="w-3.5 h-3.5 text-[#b88e38]" />
             Ruhani-Rehnumai & Spiritual Blessing
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-2">
-          {/* Left Side: Arched Premium Frame for Murshid Photo */}
-          <div className="md:col-span-5 flex justify-center">
-            <div className="relative group w-full max-w-[260px] aspect-[4/5] rounded-[48px] overflow-hidden p-2 bg-gradient-to-br from-amber-500/20 to-amber-600/5 shadow-xl border border-amber-100/50">
-              <div className="w-full h-full rounded-[40px] overflow-hidden relative bg-white flex items-center justify-center border border-white">
-                <Image src="/mufti-jan.webp" alt="Mufti Muhammad Jan Naeemi" fill sizes="(max-width: 768px) 260px, 260px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          {/* Left Side: Arched Royal Frame for Murshid Photo */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative group w-full max-w-[280px] aspect-[4/5] rounded-[44px] overflow-hidden p-2 bg-gradient-to-br from-[#b88e38]/30 to-white shadow-xl border border-[#b88e38]/30">
+              <div className="w-full h-full rounded-[38px] overflow-hidden relative bg-[#faf8f5] flex items-center justify-center border border-[#b88e38]/20">
+                <Image
+                  src="/mufti-jan.webp"
+                  alt="Mufti Muhammad Jan Naeemi"
+                  fill
+                  sizes="(max-width: 768px) 280px, 280px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
                 
                 {/* Gold frames */}
-                <div className="absolute inset-3 border border-amber-500/20 rounded-[32px] pointer-events-none" />
-                <div className="absolute inset-3.5 border border-amber-500/10 rounded-[30px] pointer-events-none" />
+                <div className="absolute inset-3 border border-[#b88e38]/30 rounded-[30px] pointer-events-none" />
               </div>
             </div>
           </div>
 
-          {/* Right Side: Arabic Title, Description, and Blessing */}
-          <div className="md:col-span-7 text-left space-y-5">
-            <div className="space-y-3.5">
-              <p className="text-[10px] font-extrabold text-amber-700 uppercase tracking-widest">
+          {/* Right Side: Description and Blessing */}
+          <div className="lg:col-span-7 text-left space-y-5">
+            <div className="space-y-3">
+              <p className="text-[10px] font-bold text-[#8c671d] uppercase tracking-[0.25em] font-royal">
                 Hamare buzurgo ki duaon aur unke karam se chalne wala azeem legacy:
               </p>
-              <div className="py-3 border-y border-amber-500/10">
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-stone-900 leading-normal font-sans">
+              
+              <div className="py-3 border-y border-[#b88e38]/15">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#1c1917] leading-normal font-sans">
                   Jan-e-Ahle Sunnat, Mufti-e-Azam Sindh, Sheikh-ul-Hadees <br />
-                  <span className="gold-gradient-text text-2xl sm:text-3xl md:text-4xl font-serif">Mufti Muhammad Jan Naeemi</span>
+                  <span className="gold-gradient-text text-2xl sm:text-3xl lg:text-4xl font-serif italic">
+                    Mufti Muhammad Jan Naeemi
+                  </span>
                 </h2>
               </div>
-              <p className="text-[11px] sm:text-xs text-stone-500 leading-relaxed">
-                Aap na sirf hamare rehnuma hain, balkay hamare nihayat shafiq **Ustad** hain jinse humne ilm o adab seekha, aur hamare **Murshid-e-Kamil** hain. Hamare karobar ka ek ek qatra aap hi ki duaon ka azeem samar ha. Hamein fakhra ha ke hum aap ke dar ke adna talib-e-ilm hain.
+
+              <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed font-light">
+                Aap na sirf hamare rehnuma hain, balkay hamare nihayat shafiq <strong className="text-[#1c1917] font-semibold">Ustad</strong> hain jinse humne ilm o adab seekha, aur hamare <strong className="text-[#1c1917] font-semibold">Murshid-e-Kamil</strong> hain. Hamare karobar ka ek ek qatra aap hi ki duaon ka azeem samar ha. Hamein fakhra ha ke hum aap ke dar ke adna talib-e-ilm hain.
               </p>
             </div>
 
-            {/* Spiritual Quote box inside right column */}
-            <div className="p-4 bg-white/70 border border-amber-100/50 rounded-2xl flex gap-3 text-left items-start shadow-xs">
-              <Quote className="w-6 h-6 text-amber-650 shrink-0 opacity-40 rotate-180" />
-              <p className="text-[10px] text-stone-500 leading-relaxed italic">
-                "Naeemi Naam Hai Mohabbat Ka" sirf ek tagline nahi, balkay hamare ustad o murshid ki sikhai hui mohabbat ka amli izhar hai jo hum har fragrance ke sath aap tak pohnchate hain.
+            {/* Spiritual Quote box */}
+            <div className="p-5 bg-white border border-[#b88e38]/25 rounded-2xl flex gap-3.5 text-left items-start shadow-xs">
+              <Quote className="w-6 h-6 text-[#8c671d] shrink-0 opacity-70 rotate-180 mt-1" />
+              <p className="text-xs text-[#292524] leading-relaxed italic font-serif">
+                &ldquo;Naeemi Naam Hai Mohabbat Ka&rdquo; sirf ek tagline nahi, balkay hamare ustad o murshid ki sikhai hui pakeezah mohabbat ka amli izhar hai jo hum har bottle ke sath aap tak pohnchate hain.
               </p>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* SECTION 2: Owner Details with Frame Image */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        {/* Owner Image / Presentation Frame (Col 5) */}
-        <div className="md:col-span-5 flex justify-center">
-          <div className="relative group w-full max-w-[280px] aspect-[4/5] rounded-[36px] overflow-hidden p-2 bg-gradient-to-br from-amber-500/30 to-amber-600/10 shadow-lg border border-amber-100/50">
-            <div className="w-full h-full rounded-[28px] overflow-hidden relative bg-stone-100 flex items-center justify-center border border-white">
-              {/* Premium Abstract Gold Texture Background */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-stone-900 via-stone-800 to-amber-900 opacity-95" />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.15)_0%,transparent_70%)]" />
-              
-              {/* Owner Photo */}
-              <Image src="/yousuf.webp" alt="Muhammad Yousuf Naeemi" fill sizes="(max-width: 768px) 280px, 280px" className="object-cover opacity-40 transition-opacity duration-500 group-hover:opacity-65" />
+      {/* 2. SECTION 2: Founder & Master Perfumer */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        {/* Left Col: Master Perfumer Presentation Frame */}
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="relative group w-full max-w-[280px] aspect-[4/5] rounded-[36px] overflow-hidden p-2 bg-gradient-to-br from-[#b88e38]/30 to-white shadow-xl border border-[#b88e38]/30">
+            <div className="w-full h-full rounded-[28px] overflow-hidden relative bg-white flex flex-col items-center justify-center border border-[#b88e38]/15 p-6 text-center space-y-3">
+              <div className="w-16 h-16 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 flex items-center justify-center text-[#8c671d] shadow-sm">
+                <User className="w-7 h-7" />
+              </div>
 
-              {/* Overlay Text Details */}
-              <div className="relative z-10 text-center p-6 space-y-3 text-white">
-                <div className="w-14 h-14 rounded-full bg-amber-500/20 border border-amber-500/45 flex items-center justify-center mx-auto text-amber-400">
-                  <User className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-extrabold text-sm tracking-wide uppercase font-serif">Muhammad Yousuf Naeemi</h4>
-                  <p className="text-[9px] text-amber-400 font-bold uppercase tracking-widest mt-0.5">Owner & Founder</p>
-                </div>
-                <p className="text-[10px] text-stone-300 leading-relaxed">
-                  Dedicated Perfumer carrying forward the spiritual name and legacy of his Murshid.
+              <div>
+                <h4 className="font-royal font-bold text-base text-[#1c1917] tracking-wider">
+                  Muhammad Yousuf Naeemi
+                </h4>
+                <p className="text-[10px] text-[#8c671d] uppercase tracking-widest font-semibold mt-0.5">
+                  Founder & Master Perfumer
                 </p>
               </div>
 
-              {/* Gold borders */}
-              <div className="absolute inset-2.5 border border-amber-500/20 rounded-[22px] pointer-events-none" />
-              <div className="absolute inset-3 border border-white/5 rounded-[20px] pointer-events-none" />
+              <p className="text-[11px] text-[#57534e] font-light leading-relaxed">
+                Dedicated craftsman carrying forward the name, values, and blessings of his Murshid.
+              </p>
+
+              <div className="absolute inset-2.5 border border-[#b88e38]/15 rounded-[22px] pointer-events-none" />
             </div>
           </div>
         </div>
 
-        {/* Owner Bio details (Col 7) */}
-        <div className="md:col-span-7 space-y-5">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-700 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5" />
-            About The Owner
+        {/* Right Col: Story */}
+        <div className="lg:col-span-7 space-y-5 text-left">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8c671d] font-royal flex items-center gap-2">
+            <BookOpen className="w-3.5 h-3.5 text-[#b88e38]" />
+            About The Founder
           </span>
-          <h3 className="text-2xl md:text-3xl font-black font-serif text-stone-800 leading-tight">
-            carrying the legacy of <br />
-            <span className="gold-gradient-text">Trust and Love</span>
+
+          <h3 className="text-3xl sm:text-4xl font-royal font-bold text-[#1c1917] tracking-wide leading-tight">
+            Carrying Forward The Heritage of <br />
+            <span className="gold-gradient-text italic font-serif">
+              Reverence & Devotion
+            </span>
           </h3>
-          <div className="text-xs text-stone-600 space-y-3.5 leading-relaxed">
+
+          <div className="text-xs sm:text-sm text-[#57534e] space-y-3.5 leading-relaxed font-light">
             <p>
-              Main **Muhammad Yousuf Naeemi**, Naeemi Fragrance ka owner aur founder, apne aap ko nihayat khush-naseeb samajhta hoon ke mujhe mere **Ustad aur Murshid Mufti Muhammad Jan Naeemi** ke zair-e-saaya taleem o tarbiyat hasil karne ka sharaf mila.
+              Main <strong className="text-[#1c1917] font-semibold">Muhammad Yousuf Naeemi</strong>, NAEEMI FRAGRANCE ka founder, apne aap ko nihayat khush-naseeb samajhta hoon ke mujhe mere <strong className="text-[#1c1917] font-semibold">Ustad aur Murshid Mufti Muhammad Jan Naeemi</strong> ke zair-e-saaya taleem o tarbiyat hasil karne ka azeem sharaf mila.
             </p>
             <p>
-              Is business ki bunyad sirf karobar ke liye nahi, balkay mere ustad ke rohani naam ke sath juday huay aitemad ko aam karne ke liye rakhi gayi thi. Hum har perfume ki blending se lekar uski packing tak is baat ka khususi khayal rakhte hain ke hamare har scent mein sachi lagan aur pakeezah mohabbat ka ahasas shamil ho.
+              Is fragrance house ki bunyad sirf tijarat ke liye nahi, balkay mere ustad ke rohani naam ke sath juday huay aitemad aur pakeezgi ko aam karne ke liye rakhi gayi thi. Hum har bottle ko tayyar karne se lekar uski packaging tak is baat ka khususi ahtimam karte hain ke hamare har scent mein sachi lagan aur pakeezah mohabbat ka ahasas shamil ho.
             </p>
           </div>
         </div>
+
       </section>
 
-      {/* SECTION 3: Scent Craft & Heritage */}
+      {/* 3. SECTION 3: Scent Craft & Heritage */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-        <div className="glass-panel p-6 md:p-8 rounded-[36px] border border-white/50 space-y-4 flex flex-col justify-center shadow-xs">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Scent Heritage</span>
-          <h3 className="text-xl md:text-2xl font-bold font-serif text-stone-800">Pure Extracts, Small Batches</h3>
-          <p className="text-xs text-stone-500 leading-relaxed">
-            Unlike mass-produced scents that fade quickly, every bottle of Naeemi Fragrance is mixed in small, carefully monitored batches. We allow our premium oils to age organically, ensuring that when the scent reaches your skin, it behaves like a living story, revealing top, heart, and base notes over several hours.
+        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#b88e38]/20 space-y-4 text-left shadow-md">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8c671d] font-royal">
+            Our Craft
+          </span>
+          <h3 className="text-xl sm:text-2xl font-royal font-bold text-[#1c1917]">
+            Pure Oils, Handcrafted in Small Batches
+          </h3>
+          <p className="text-xs text-[#57534e] leading-relaxed font-light">
+            Unlike commercial perfumes that fade in an hour or two, every batch of Naeemi Fragrance is blended by hand in small quantities. We use authentic agarwood, pure amber, and natural flower extracts, giving you a smooth, rich scent that develops beautifully throughout the day.
           </p>
         </div>
 
-        <div className="glass-panel p-6 md:p-8 rounded-[36px] border border-white/50 space-y-4 flex flex-col justify-center bg-gradient-to-br from-amber-50/40 via-white/10 to-rose-50/30 shadow-xs">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Longevity Guarantee</span>
-          <h3 className="text-xl md:text-2xl font-bold font-serif text-stone-800">Formulated for Sillage</h3>
-          <p className="text-xs text-stone-500 leading-relaxed">
-            Our scents are formulated at Extrait de Parfum strength, utilizing oil concentrations between 22% and 28%. This ensures an exceptional projection (sillage) that stays with you, lasting up to 10-12 hours on skin and fabrics even in humid climates.
+        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#b88e38]/30 space-y-4 text-left shadow-md">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8c671d] font-royal">
+            Long-Lasting Quality
+          </span>
+          <h3 className="text-xl sm:text-2xl font-royal font-bold text-[#1c1917]">
+            Formulated to Last 12 to 14+ Hours
+          </h3>
+          <p className="text-xs text-[#57534e] leading-relaxed font-light">
+            We use high perfume oil concentrations (25% to 35% Extrait de Parfum). This means the fragrance stays noticeable on your clothes and skin for hours, performing reliably even in Pakistan's warm weather.
           </p>
         </div>
       </section>
 
-      {/* SECTION 4: Brand Values */}
-      <section className="p-8 md:p-12 rounded-[40px] glass-panel bg-stone-50/20 border border-white/40 space-y-8 shadow-xs">
-        <div className="text-center max-w-lg mx-auto space-y-2">
-          <h2 className="text-2xl font-extrabold font-serif text-stone-800">Our Core Principles</h2>
-          <p className="text-xs text-stone-500 leading-relaxed">
-            We are built on trust, luxury quality, and personal touch.
-          </p>
+      {/* 4. SECTION 4: Brand Values */}
+      <section className="p-8 sm:p-12 rounded-3xl bg-[#f5efe6] border border-[#b88e38]/20 space-y-8 text-center">
+        <div className="max-w-lg mx-auto space-y-2">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-[#8c671d] font-royal">
+            Our Principles
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-royal font-bold text-[#1c1917]">
+            Built on Trust, Honesty & Care
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/40 border border-white/60 p-5 rounded-2xl space-y-2.5 text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 shrink-0">
+          <div className="bg-white border border-[#b88e38]/20 p-6 rounded-2xl space-y-3 text-center flex flex-col items-center shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-[#faf8f5] text-[#8c671d] border border-[#b88e38]/25 flex items-center justify-center">
               <Award className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-stone-800 text-sm">Longevity Promise</h4>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              We never cut corners on essential oils. Our perfumes stay long and leave a memorable trail.
+            <h4 className="font-royal font-bold text-[#1c1917] text-sm">Long Lasting</h4>
+            <p className="text-xs text-[#57534e] font-light leading-relaxed">
+              We never cut corners on oil concentration. Our fragrances leave a lasting, pleasant impression.
             </p>
           </div>
 
-          <div className="bg-white/40 border border-white/60 p-5 rounded-2xl space-y-2.5 text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center border border-rose-100 shrink-0">
+          <div className="bg-white border border-[#b88e38]/20 p-6 rounded-2xl space-y-3 text-center flex flex-col items-center shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-[#faf8f5] text-[#8c671d] border border-[#b88e38]/25 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-stone-800 text-sm">Authentic Imports</h4>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              Our Ouds are sourced directly from Cambodia and India, and our florals are processed in Grasse, France.
+            <h4 className="font-royal font-bold text-[#1c1917] text-sm">Authentic Ingredients</h4>
+            <p className="text-xs text-[#57534e] font-light leading-relaxed">
+              Our Ouds are imported from reputable distillers, and our floral oils are sourced from Taif and Grasse.
             </p>
           </div>
 
-          <div className="bg-white/40 border border-white/60 p-5 rounded-2xl space-y-2.5 text-center flex flex-col items-center">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 shrink-0">
+          <div className="bg-white border border-[#b88e38]/20 p-6 rounded-2xl space-y-3 text-center flex flex-col items-center shadow-xs">
+            <div className="w-12 h-12 rounded-xl bg-[#faf8f5] text-[#8c671d] border border-[#b88e38]/25 flex items-center justify-center">
               <HeartHandshake className="w-5 h-5" />
             </div>
-            <h4 className="font-bold text-stone-800 text-sm">Personal Touch</h4>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              True to "Mohabbat", we inspect, hand-wrap, and sign off every order before it leaves our vault.
+            <h4 className="font-royal font-bold text-[#1c1917] text-sm">Personal Attention</h4>
+            <p className="text-xs text-[#57534e] font-light leading-relaxed">
+              True to "Naam Hai Mohabbat Ka", we personally inspect and carefully package every order before sending it out.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Call to Action Footer */}
-      <section className="text-center py-6 border-t border-stone-200/50 space-y-4">
-        <h3 className="text-xl font-bold font-serif text-stone-800">Experience the Scent Vault</h3>
-        <p className="text-xs text-stone-500 max-w-sm mx-auto">
-          Explore our collection of Ouds and florals to find the signature scent that complements you.
+      {/* CTA Footer */}
+      <section className="text-center py-8 border-t border-[#b88e38]/15 space-y-4">
+        <h3 className="text-2xl font-royal font-bold text-[#1c1917]">Discover Our Fragrances</h3>
+        <p className="text-xs text-[#57534e] max-w-sm mx-auto font-light">
+          Explore our collection of authentic attars and long-lasting luxury perfumes.
         </p>
         <div className="pt-2 flex justify-center">
-          <Link href="/shop" className="px-6 py-3 rounded-2xl gold-btn font-bold text-xs flex items-center gap-2 shadow-md">
-            Explore Collection
-            <ArrowRight className="w-4 h-4" />
+          <Link href="/shop" className="px-8 py-3.5 rounded-xl gold-btn text-xs font-semibold flex items-center gap-2 text-white shadow-md cursor-pointer">
+            <span>Shop Collection</span>
+            <ArrowRight className="w-4 h-4 text-white" />
           </Link>
         </div>
       </section>

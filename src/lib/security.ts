@@ -11,6 +11,11 @@ export function rateLimit(ip: string, limit: number = 60, windowMs: number = 600
 
 export function rateLimitKey(key: string, limit: number, windowMs: number): boolean {
   const now = Date.now();
+  if (ipRequests.size > 2000) {
+    for (const [k, v] of ipRequests.entries()) {
+      if (now > v.resetTime) ipRequests.delete(k);
+    }
+  }
   const record = ipRequests.get(key);
 
   if (!record || now > record.resetTime) {
@@ -59,18 +64,18 @@ export function resetFailedAttempts(email: string) {
 
 // 3. NoSQL Injection Sanitizer
 // Strips keys starting with '$' to prevent MongoDB operators injection
-export function sanitizeInput(input: any): any {
-  if (input instanceof Array) {
-    return input.map(sanitizeInput);
+export function sanitizeInput<T>(input: T): T {
+  if (Array.isArray(input)) {
+    return input.map((item) => sanitizeInput(item)) as unknown as T;
   }
   if (input !== null && typeof input === "object") {
-    const cleanObj: any = {};
-    for (const key in input) {
+    const cleanObj: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
       if (!key.startsWith("$")) {
-        cleanObj[key] = sanitizeInput(input[key]);
+        cleanObj[key] = sanitizeInput(value);
       }
     }
-    return cleanObj;
+    return cleanObj as T;
   }
   return input;
 }

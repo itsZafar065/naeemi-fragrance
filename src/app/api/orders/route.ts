@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
 import { serverErrorResponse } from "@/lib/api-response";
 import { getDb } from "@/lib/db";
-import jwt from "jsonwebtoken";
 import { rateLimitKey, sanitizeInput, validateEmail } from "@/lib/security";
-import { sendOrderConfirmation, sendOrderStatusEmail } from "@/lib/email";
+import { sendOrderConfirmation, sendOrderStatusEmail, type EmailOrder } from "@/lib/email";
 import { getPusherServer } from "@/lib/pusher";
-import { requireServerEnv } from "@/lib/env";
-import { isJwtRevoked } from "@/lib/auth-tokens";
+import { verifyAdminToken, verifyCustomerToken as getVerifiedCustomerFromSession } from "@/lib/auth";
 
-const JWT_SECRET = requireServerEnv("JWT_SECRET");
 const ALLOWED_ORDER_STATUSES = new Set(["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]);
 
 function getBaseProductId(rawId: unknown, volume: unknown): string {
@@ -20,54 +17,6 @@ function getBaseProductId(rawId: unknown, volume: unknown): string {
   return id;
 }
 
-async function verifyAdminToken(request: Request) {
-  const cookieHeader = request.headers.get("cookie") || "";
-  const sessionCookie = cookieHeader
-    .split("; ")
-    .find((c) => c.startsWith("naeemi_session="))
-    ?.split("=")[1];
-
-  if (!sessionCookie) return null;
-
-  try {
-    if (await isJwtRevoked(sessionCookie)) return null;
-    const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
-    const db = await getDb();
-    const ObjectId = require("mongodb").ObjectId;
-    const dbUser = await db.collection("users").findOne({ _id: new ObjectId(decoded.userId) });
-    if (!dbUser) return null;
-    return { userId: decoded.userId, email: dbUser.email, role: dbUser.role, name: dbUser.name };
-  } catch (error) {
-    return null;
-  }
-}
-
-async function getVerifiedCustomerFromSession(request: Request) {
-  const cookieHeader = request.headers.get("cookie") || "";
-  const sessionCookie = cookieHeader
-    .split("; ")
-    .find((c) => c.startsWith("naeemi_customer_session="))
-    ?.split("=")[1];
-
-  if (!sessionCookie) return null;
-
-  try {
-    if (await isJwtRevoked(sessionCookie)) return null;
-    const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
-    const db = await getDb();
-    const ObjectId = require("mongodb").ObjectId;
-    const customer = await db.collection("customers").findOne({ _id: new ObjectId(decoded.customerId) });
-    if (!customer || customer.verified === false) return null;
-    return {
-      customerId: customer._id.toString(),
-      email: customer.email,
-      name: customer.name,
-    };
-  } catch {
-    return null;
-  }
-}
-
 // GET all orders & system logs (Admin only)
 export async function GET(request: Request) {
   try {
@@ -76,12 +25,16 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const { searchParams } = new URL(request.url);
+    const limitParam = Number(searchParams.get("limit") || 200);
+    const limit = Number.isFinite(limitParam) ? Math.min(Math.max(Math.trunc(limitParam), 1), 500) : 200;
+
     const db = await getDb();
-    const orders = await db.collection("orders").find({}).sort({ date: -1 }).toArray();
+    const orders = await db.collection("orders").find({}).sort({ date: -1 }).limit(limit).toArray();
     
     // Fetch logs & customers list (Owner/Admin only)
-    let logs: any[] = [];
-    let customers: any[] = [];
+    let logs: Record<string, unknown>[] = [];
+    let customers: Record<string, unknown>[] = [];
     if (admin.role === "Owner" || admin.role === "Admin") {
       const rawLogs = await db.collection("logs").find({}).sort({ date: -1 }).limit(100).toArray();
       logs = rawLogs.map((log) => ({
@@ -223,6 +176,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Checkout payment total mismatch. Transaction rejected." }, { status: 400 });
     }
 
+    // Validate paymentSlipUrl to prevent javascript:/data: XSS or unsafe protocols
+    let safePaymentSlipUrl: string | null = null;
+    if (typeof paymentSlipUrl === "string" && paymentSlipUrl.trim()) {
+      const trimmedSlip = paymentSlipUrl.trim();
+      const isSafeRelative = trimmedSlip.startsWith("/api/images/");
+      const isSafeHttps = /^https:\/\/[^\s]+$/i.test(trimmedSlip);
+      if (!isSafeRelative && !isSafeHttps) {
+        return NextResponse.json({ error: "Invalid payment slip URL." }, { status: 400 });
+      }
+      safePaymentSlipUrl = trimmedSlip;
+    }
+
     // Process order
     const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
     const newOrder = {
@@ -234,7 +199,7 @@ export async function POST(request: Request) {
       customerAddress,
       items,
       totalAmount: expectedTotal, // Use recalculated validated total
-      paymentSlipUrl: paymentSlipUrl || null,
+      paymentSlipUrl: safePaymentSlipUrl,
       status: "Pending",
       date: new Date().toISOString().split("T")[0],
     };
@@ -340,7 +305,7 @@ export async function PUT(request: Request) {
     });
 
     // Asynchronously dispatch order status update notification to customer
-    const updatedOrder = await db.collection("orders").findOne({ id: orderId });
+    const updatedOrder = await db.collection<EmailOrder>("orders").findOne({ id: orderId });
     if (updatedOrder && updatedOrder.customerEmail) {
       sendOrderStatusEmail(updatedOrder, status).catch(() => {
         console.error(`Failed to send order status email for ${orderId}.`);

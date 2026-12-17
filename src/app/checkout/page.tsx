@@ -14,7 +14,10 @@ import {
   CheckCircle,
   Truck,
   Wallet,
-  Landmark
+  Landmark,
+  Crown,
+  Lock,
+  Loader
 } from "lucide-react";
 
 export default function CheckoutPage() {
@@ -58,7 +61,7 @@ export default function CheckoutPage() {
     const code = couponCode.trim().toUpperCase();
     if (!code) return;
 
-    setCouponMessage("Validating coupon...");
+    setCouponMessage("Checking promo code...");
     setCouponError(false);
 
     try {
@@ -67,15 +70,15 @@ export default function CheckoutPage() {
 
       if (res.ok && data.valid) {
         setAppliedDiscount(data.discount);
-        setCouponMessage(`Promo ${data.code} (${data.discount}% Discount) Applied Successfully!`);
+        setCouponMessage(`Promo code ${data.code} (${data.discount}% discount) applied!`);
         setCouponError(false);
       } else {
-        setCouponMessage(data.error || "Invalid Coupon Code.");
+        setCouponMessage(data.error || "Invalid promo code.");
         setCouponError(true);
         setAppliedDiscount(0);
       }
     } catch {
-      setCouponMessage("Failed to validate coupon code. Please try again.");
+      setCouponMessage("Failed to check promo code. Please try again.");
       setCouponError(true);
       setAppliedDiscount(0);
     }
@@ -105,14 +108,13 @@ export default function CheckoutPage() {
       });
 
       if (!res.ok) {
-        throw new Error("Failed to upload receipt screenshot.");
+        throw new Error("Failed to upload transfer receipt.");
       }
 
       const data = await res.json();
       setPaymentSlipUrl(data.url);
-    } catch (err: any) {
-      setPaymentSlipError("Slip upload failed. Please try again or select Cash on Delivery.");
-      console.error("Slip upload failed.");
+    } catch {
+      setPaymentSlipError("Receipt upload failed. Please try again or select Cash on Delivery.");
     } finally {
       setUploadingSlip(false);
     }
@@ -126,7 +128,6 @@ export default function CheckoutPage() {
       return;
     }
 
-    // Concatenate address parameters for clean storage in database
     const fullAddress = `${streetAddress}${apartment ? `, Apt/Suite: ${apartment}` : ""}, ${city}, ${province}, PC: ${postalCode || "N/A"}${orderNotes ? ` | Note: ${orderNotes}` : ""}`;
 
     const orderItems = cart.map((item) => ({
@@ -157,66 +158,84 @@ export default function CheckoutPage() {
       setOrderComplete(true);
       clearCart();
     } else {
-      setCheckoutError(result.error || "Failed to process checkout order. Please check stock details.");
+      setCheckoutError(result.error || "Failed to process order. Please verify details.");
     }
   };
 
   if (orderComplete) {
     return (
-      <div className="max-w-md w-full mx-auto py-10 px-5 sm:py-14 sm:px-8 text-center space-y-5 glass-panel rounded-3xl shadow-xl mt-6 sm:mt-12 border border-white/50 animate-fadeIn">
-        <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mx-auto border border-emerald-250/50">
+      <div className="max-w-md w-full mx-auto py-12 px-6 sm:py-16 sm:px-8 text-center space-y-6 bg-white rounded-3xl shadow-xl mt-8 border border-[#b88e38]/30 animate-fadeIn text-[#1c1917]">
+        <div className="w-16 h-16 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 flex items-center justify-center text-[#8c671d] mx-auto shadow-sm">
           <CheckCircle className="w-8 h-8" />
         </div>
+        
         <div className="space-y-2">
-          <h2 className="text-xl sm:text-2xl font-black text-stone-850 font-serif">Order Placed Successfully!</h2>
-          <p className="text-xs sm:text-sm text-stone-600 font-medium">
-            Thank you for shopping at Naeemi Fragrance. Your order ID is{" "}
-            <span className="font-extrabold text-amber-700">{placedOrderId}</span>.
+          <span className="text-[10px] uppercase tracking-[0.25em] text-[#8c671d] font-royal font-bold block">
+            Order Confirmed
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-royal font-bold text-[#1c1917] tracking-wide">
+            Order Successfully Placed
+          </h2>
+          <p className="text-xs sm:text-sm text-[#57534e] font-light leading-relaxed">
+            Thank you for ordering with NAEEMI FRAGRANCE. Your order number is{" "}
+            <span className="font-bold text-[#8c671d]">{placedOrderId}</span>.
           </p>
-          <p className="text-[10px] sm:text-xs text-stone-500 max-w-xs mx-auto font-sans leading-relaxed">
-             Our delivery agent will contact you at <span className="font-bold text-stone-700">{phone}</span> to verify shipment details.
+          <p className="text-[11px] text-[#78716c] font-light pt-1">
+            We will dispatch your parcel to <span className="text-[#1c1917] font-semibold">{phone}</span> and send you tracking updates.
           </p>
         </div>
-        <p className="text-xs text-amber-700/80 font-serif italic">"Naeemi Naam Hai Mohabbat Ka"</p>
+
+        <p className="text-xs text-[#8c671d] font-serif italic">
+          "Naeemi Naam Hai Mohabbat Ka"
+        </p>
+
         <button
           onClick={() => {
             router.push("/");
             setTimeout(() => window.location.reload(), 150);
           }}
-          className="w-full py-3 rounded-xl gold-btn font-extrabold text-xs shadow-md uppercase tracking-wider transition-all"
+          className="w-full py-3.5 rounded-xl gold-btn font-semibold text-xs tracking-wider uppercase transition-all text-white cursor-pointer shadow-md"
         >
-          Return to Home
+          Continue Shopping
         </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 pb-12 px-2 sm:px-4 max-w-6xl mx-auto">
-      {/* Header breadcrumb */}
-      <div className="space-y-1">
+    <div className="space-y-8 pb-16 max-w-6xl mx-auto text-[#1c1917]">
+      
+      {/* Header */}
+      <div className="space-y-2 text-left border-b border-[#b88e38]/15 pb-4">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 text-stone-500 hover:text-amber-700 text-xs font-bold transition-colors"
+          className="inline-flex items-center gap-2 text-xs text-[#78716c] hover:text-[#8c671d] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Continue Shopping
+          <span>Back to Shop</span>
         </Link>
-        <h1 className="text-2xl md:text-3xl font-black text-stone-850 tracking-tight pt-1 font-serif">
-          Checkout
-        </h1>
-        <p className="text-xs text-stone-500 font-medium">Please review order items and enter details to complete purchase.</p>
+        <div className="flex items-center gap-2 pt-1">
+          <Crown className="w-4 h-4 text-[#b88e38]" />
+          <h1 className="text-3xl sm:text-4xl font-royal font-bold text-[#1c1917] tracking-wide">
+            Checkout
+          </h1>
+        </div>
+        <p className="text-xs text-[#57534e] font-light">
+          Fast delivery and safe packaging across Pakistan.
+        </p>
       </div>
 
       {cart.length === 0 ? (
-        <div className="text-center py-20 bg-white/40 border border-stone-200/50 rounded-3xl space-y-4">
-          <ShoppingBag className="w-10 h-10 text-stone-300 stroke-[1.5] mx-auto" />
-          <h3 className="font-bold text-stone-850 text-sm">Your Fragrance Box is Empty</h3>
-          <p className="text-xs text-stone-500 max-w-xs mx-auto">
-            Add perfumes to your bag before proceeding to checkout.
+        <div className="text-center py-24 bg-white border border-[#b88e38]/20 rounded-3xl space-y-4 shadow-sm">
+          <ShoppingBag className="w-12 h-12 text-[#b88e38]/50 stroke-[1.2] mx-auto" />
+          <h3 className="font-royal font-bold text-[#1c1917] text-lg tracking-wide">
+            Your Cart is Empty
+          </h3>
+          <p className="text-xs text-[#57534e] max-w-xs mx-auto font-light">
+            Select items from our collection before proceeding to checkout.
           </p>
-          <Link href="/shop" className="inline-block px-5 py-2.5 rounded-xl gold-btn font-bold text-xs">
-            Shop Catalog
+          <Link href="/shop" className="inline-block px-7 py-3 rounded-xl gold-btn font-semibold text-xs tracking-wider text-white shadow-md cursor-pointer">
+            Explore Fragrances
           </Link>
         </div>
       ) : (
@@ -226,130 +245,152 @@ export default function CheckoutPage() {
           <form id="checkout-form" onSubmit={handlePlaceOrder} className="lg:col-span-7 space-y-6">
             
             {/* 1. Customer Information */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-850 text-sm border-b border-stone-200/20 pb-2 flex items-center gap-2 font-serif">
-                <span className="p-1 bg-amber-500/10 text-amber-700 rounded-lg text-[10px] font-black w-6 h-6 flex items-center justify-center">1</span>
-                Customer Information
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#b88e38]/20 space-y-4 shadow-sm text-left">
+              <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] border-b border-[#b88e38]/15 pb-3 flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 text-[#8c671d] text-[10px] font-bold flex items-center justify-center">
+                  1
+                </span>
+                Contact Information
               </h3>
 
               {checkoutError && (
-                <div className="p-3 bg-rose-50 border border-rose-100 text-rose-700 text-xs font-bold rounded-xl text-center">
+                <div className="p-3 bg-rose-50 border border-rose-300 text-rose-800 text-xs rounded-xl text-center">
                   {checkoutError}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Full Name</label>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                    Full Name
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="Ali Nawaz"
+                    placeholder="e.g. Tariq Mehmood"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                    className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                   />
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Phone Number</label>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                    WhatsApp / Phone Number
+                  </label>
                   <input
                     type="tel"
                     required
-                    placeholder="e.g. 03001234567"
+                    placeholder="e.g. 0300 1234567"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                    className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Email Address</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                  Email Address (Optional)
+                </label>
                 <input
                   type="email"
-                  placeholder="ali@naeemi.com"
+                  placeholder="For tracking receipt e.g. tariq@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                  className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                 />
               </div>
             </div>
 
             {/* 2. Shipping Address */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-855 text-sm border-b border-stone-200/20 pb-2 flex items-center gap-2 font-serif">
-                <span className="p-1 bg-amber-500/10 text-amber-700 rounded-lg text-[10px] font-black w-6 h-6 flex items-center justify-center">2</span>
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#b88e38]/20 space-y-4 shadow-sm text-left">
+              <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] border-b border-[#b88e38]/15 pb-3 flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 text-[#8c671d] text-[10px] font-bold flex items-center justify-center">
+                  2
+                </span>
                 Shipping Address
               </h3>
 
               <div className="space-y-4">
-                <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Street Address</label>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                    Street Address & House / Building
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="House number, building, street name, block..."
+                    placeholder="House/Plot number, street name, phase, sector..."
                     value={streetAddress}
                     onChange={(e) => setStreetAddress(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                    className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Apartment / Suite / Unit (Optional)</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                      Apartment / Suite (Optional)
+                    </label>
                     <input
                       type="text"
-                      placeholder="e.g. Apt 4B, Floor 2"
+                      placeholder="e.g. Flat 3A, Floor 2"
                       value={apartment}
                       onChange={(e) => setApartment(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                      className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                     />
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Postal Code (Optional)</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                      Postal Code (Optional)
+                    </label>
                     <input
                       type="text"
-                      placeholder="e.g. 54000"
+                      placeholder="e.g. 75000"
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium"
+                      className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">City</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                      City
+                    </label>
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-200 rounded-xl focus:outline-none font-medium"
+                      className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] focus:outline-none focus:border-[#b88e38] cursor-pointer"
                     >
-                      <option value="Lahore">Lahore</option>
                       <option value="Karachi">Karachi</option>
+                      <option value="Lahore">Lahore</option>
                       <option value="Islamabad">Islamabad</option>
-                      <option value="Faisalabad">Faisalabad</option>
                       <option value="Rawalpindi">Rawalpindi</option>
+                      <option value="Faisalabad">Faisalabad</option>
                       <option value="Peshawar">Peshawar</option>
                       <option value="Multan">Multan</option>
                       <option value="Sialkot">Sialkot</option>
                       <option value="Gujranwala">Gujranwala</option>
+                      <option value="Quetta">Quetta</option>
+                      <option value="Hyderabad">Hyderabad</option>
                     </select>
                   </div>
 
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Province</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                      Province / Region
+                    </label>
                     <select
                       value={province}
                       onChange={(e) => setProvince(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-200 rounded-xl focus:outline-none font-medium"
+                      className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] focus:outline-none focus:border-[#b88e38] cursor-pointer"
                     >
-                      <option value="Punjab">Punjab</option>
                       <option value="Sindh">Sindh</option>
-                      <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa (KPK)</option>
+                      <option value="Punjab">Punjab</option>
+                      <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</option>
                       <option value="Balochistan">Balochistan</option>
                       <option value="Azad Kashmir">Azad Kashmir</option>
                       <option value="Gilgit Baltistan">Gilgit Baltistan</option>
@@ -360,34 +401,40 @@ export default function CheckoutPage() {
             </div>
 
             {/* 3. Delivery Method */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-850 text-sm border-b border-stone-200/20 pb-2 flex items-center gap-2 font-serif">
-                <span className="p-1 bg-amber-500/10 text-amber-700 rounded-lg text-[10px] font-black w-6 h-6 flex items-center justify-center">3</span>
+            <div className="p-6 rounded-3xl bg-white border border-[#b88e38]/20 space-y-4 shadow-sm text-left">
+              <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] border-b border-[#b88e38]/15 pb-3 flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 text-[#8c671d] text-[10px] font-bold flex items-center justify-center">
+                  3
+                </span>
                 Delivery Method
               </h3>
               
-              <div className="p-4 rounded-2xl border border-amber-600 bg-amber-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
+              <div className="p-4 rounded-2xl border border-[#b88e38]/30 bg-[#faf8f5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
                 <div className="flex items-center gap-3">
-                  <span className="p-2 bg-amber-500/10 text-amber-700 rounded-lg shrink-0">
+                  <span className="p-2.5 bg-white border border-[#b88e38]/20 text-[#8c671d] rounded-xl shrink-0 shadow-xs">
                     <Truck className="w-5 h-5" />
                   </span>
-                  <div className="space-y-0.5">
-                    <span className="text-xs font-bold text-stone-850 block">
-                      {cartTotal > 6000 ? "Free Scent Delivery" : "Standard Courier Shipping"}
+                  <div>
+                    <span className="text-xs font-bold text-[#1c1917] block">
+                      {cartTotal > 6000 ? "Free Delivery" : "Standard Delivery"}
                     </span>
-                    <span className="text-[9px] text-stone-500 font-medium leading-normal block">Safe delivery to your doorstep within 3-5 business days.</span>
+                    <span className="text-[10px] text-[#57534e] font-light block">
+                      Doorstep delivery within 2 to 4 business days.
+                    </span>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-stone-800 bg-amber-500/10 px-2.5 py-1 rounded-lg self-start sm:self-auto shrink-0">
+                <span className="text-xs font-bold text-[#8c671d] bg-white px-3 py-1 rounded-lg border border-[#b88e38]/25 shrink-0 shadow-xs">
                   {cartTotal > 6000 ? "FREE" : "Rs. 250"}
                 </span>
               </div>
             </div>
 
             {/* 4. Payment Method */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-855 text-sm border-b border-stone-200/20 pb-2 flex items-center gap-2 font-serif">
-                <span className="p-1 bg-amber-500/10 text-amber-700 rounded-lg text-[10px] font-black w-6 h-6 flex items-center justify-center">4</span>
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#b88e38]/20 space-y-4 shadow-sm text-left">
+              <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] border-b border-[#b88e38]/15 pb-3 flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 text-[#8c671d] text-[10px] font-bold flex items-center justify-center">
+                  4
+                </span>
                 Payment Method
               </h3>
 
@@ -400,18 +447,17 @@ export default function CheckoutPage() {
                     setPaymentSlipUrl(null);
                     setPaymentSlipError("");
                   }}
-                  aria-pressed={paymentMethod === "COD"}
-                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all cursor-pointer ${
                     paymentMethod === "COD"
-                      ? "bg-amber-500/5 border-amber-500 shadow-xs"
-                      : "bg-white border-stone-200 hover:bg-stone-50/50"
+                      ? "bg-[#faf8f5] border-[#b88e38] shadow-xs"
+                      : "bg-white border-[#b88e38]/20 hover:border-[#b88e38]/40"
                   }`}
                 >
                   <div className="flex justify-between items-center w-full">
-                    <span className="text-xs font-bold text-stone-850">Cash on Delivery (COD)</span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "COD" ? "bg-amber-500" : "bg-stone-250"}`} />
+                    <span className="text-xs font-bold text-[#1c1917]">Cash on Delivery (COD)</span>
+                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "COD" ? "bg-[#b88e38]" : "bg-[#d6cebf]"}`} />
                   </div>
-                  <span className="text-[9px] text-stone-500 leading-normal">Pay cash upon delivery at your doorstep.</span>
+                  <span className="text-[10px] text-[#57534e] font-light">Pay cash upon delivery directly at your doorstep.</span>
                 </button>
 
                 {/* EasyPaisa Option */}
@@ -422,20 +468,19 @@ export default function CheckoutPage() {
                     setPaymentSlipUrl(null);
                     setPaymentSlipError("");
                   }}
-                  aria-pressed={paymentMethod === "EASYPAISA"}
-                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all cursor-pointer ${
                     paymentMethod === "EASYPAISA"
-                      ? "bg-amber-500/5 border-amber-500 shadow-xs"
-                      : "bg-white border-stone-200 hover:bg-stone-50/50"
+                      ? "bg-[#faf8f5] border-[#b88e38] shadow-xs"
+                      : "bg-white border-[#b88e38]/20 hover:border-[#b88e38]/40"
                   }`}
                 >
                   <div className="flex justify-between items-center w-full">
-                    <span className="text-xs font-bold text-stone-850 flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#1c1917] flex items-center gap-1.5">
                       <Wallet className="w-3.5 h-3.5 text-emerald-600" /> EasyPaisa
                     </span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "EASYPAISA" ? "bg-amber-500" : "bg-stone-250"}`} />
+                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "EASYPAISA" ? "bg-[#b88e38]" : "bg-[#d6cebf]"}`} />
                   </div>
-                  <span className="text-[9px] text-stone-500 leading-normal font-medium">Transfer beforehand using EasyPaisa mobile app.</span>
+                  <span className="text-[10px] text-[#57534e] font-light">Direct mobile transfer via EasyPaisa.</span>
                 </button>
 
                 {/* JazzCash Option */}
@@ -446,20 +491,19 @@ export default function CheckoutPage() {
                     setPaymentSlipUrl(null);
                     setPaymentSlipError("");
                   }}
-                  aria-pressed={paymentMethod === "JAZZCASH"}
-                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all cursor-pointer ${
                     paymentMethod === "JAZZCASH"
-                      ? "bg-amber-500/5 border-amber-500 shadow-xs"
-                      : "bg-white border-stone-200 hover:bg-stone-50/50"
+                      ? "bg-[#faf8f5] border-[#b88e38] shadow-xs"
+                      : "bg-white border-[#b88e38]/20 hover:border-[#b88e38]/40"
                   }`}
                 >
                   <div className="flex justify-between items-center w-full">
-                    <span className="text-xs font-bold text-stone-850 flex items-center gap-1.5">
-                      <Wallet className="w-3.5 h-3.5 text-red-650" /> JazzCash
+                    <span className="text-xs font-bold text-[#1c1917] flex items-center gap-1.5">
+                      <Wallet className="w-3.5 h-3.5 text-amber-600" /> JazzCash
                     </span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "JAZZCASH" ? "bg-amber-500" : "bg-stone-250"}`} />
+                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "JAZZCASH" ? "bg-[#b88e38]" : "bg-[#d6cebf]"}`} />
                   </div>
-                  <span className="text-[9px] text-stone-500 leading-normal font-medium">Transfer beforehand using JazzCash mobile app.</span>
+                  <span className="text-[10px] text-[#57534e] font-light">Direct mobile transfer via JazzCash.</span>
                 </button>
 
                 {/* Bank Transfer Option */}
@@ -470,79 +514,81 @@ export default function CheckoutPage() {
                     setPaymentSlipUrl(null);
                     setPaymentSlipError("");
                   }}
-                  aria-pressed={paymentMethod === "BANK"}
-                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col justify-between h-24 transition-all cursor-pointer ${
                     paymentMethod === "BANK"
-                      ? "bg-amber-500/5 border-amber-500 shadow-xs"
-                      : "bg-white border-stone-200 hover:bg-stone-50/50"
+                      ? "bg-[#faf8f5] border-[#b88e38] shadow-xs"
+                      : "bg-white border-[#b88e38]/20 hover:border-[#b88e38]/40"
                   }`}
                 >
                   <div className="flex justify-between items-center w-full">
-                    <span className="text-xs font-bold text-stone-855 flex items-center gap-1.5">
-                      <Landmark className="w-3.5 h-3.5 text-blue-600" /> Bank Transfer
+                    <span className="text-xs font-bold text-[#1c1917] flex items-center gap-1.5">
+                      <Landmark className="w-3.5 h-3.5 text-[#8c671d]" /> Bank Transfer
                     </span>
-                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "BANK" ? "bg-amber-500" : "bg-stone-250"}`} />
+                    <span className={`w-2.5 h-2.5 rounded-full ${paymentMethod === "BANK" ? "bg-[#b88e38]" : "bg-[#d6cebf]"}`} />
                   </div>
-                  <span className="text-[9px] text-stone-500 leading-normal font-medium">Direct transfer to our official business bank account.</span>
+                  <span className="text-[10px] text-[#57534e] font-light">Online IBFT to Allied Bank (ABL).</span>
                 </button>
               </div>
 
               {/* Digital transfer info and slip upload inputs */}
               {paymentMethod !== "COD" && (
-                <div className="p-4 rounded-2xl border border-amber-500/10 bg-amber-500/5 space-y-4 animate-fadeIn">
+                <div className="p-4 rounded-2xl border border-[#b88e38]/30 bg-[#faf8f5] space-y-4 animate-fadeIn text-left">
                   <div className="text-xs space-y-1.5">
-                    <p className="font-extrabold text-amber-900">Transfer Instructions:</p>
-                    <p className="text-stone-750 font-medium">
-                      Please send **Rs. {finalTotal.toLocaleString()}** to the following destination:
+                    <p className="font-bold text-[#8c671d] font-royal">Payment Account Details:</p>
+                    <p className="text-[#57534e]">
+                      Please transfer <strong className="text-[#1c1917]">Rs. {finalTotal.toLocaleString()}</strong> to the following account:
                     </p>
                     
                     {paymentMethod === "EASYPAISA" && (
-                      <div className="p-3 bg-white/70 border border-stone-200/50 rounded-xl space-y-1">
-                        <span className="text-[9px] font-bold text-stone-400 uppercase tracking-wide block">EasyPaisa Account</span>
-                        <p className="font-black text-sm text-stone-850">{settings?.easyPaisaAccount || "03092184760"}</p>
-                        <p className="text-[9px] text-stone-500 font-bold">Account Name: Naeemi Fragrances</p>
+                      <div className="p-3 bg-white border border-[#b88e38]/20 rounded-xl space-y-0.5 shadow-xs">
+                        <span className="text-[9px] font-bold text-[#8c671d] uppercase">EasyPaisa Account</span>
+                        <p className="font-bold text-sm text-[#1c1917]">{settings?.easyPaisaAccount || "03092184760"}</p>
+                        <p className="text-[10px] text-[#78716c]">Account Title: Naeemi Fragrances</p>
                       </div>
                     )}
 
                     {paymentMethod === "JAZZCASH" && (
-                      <div className="p-3 bg-white/70 border border-stone-200/50 rounded-xl space-y-1">
-                        <span className="text-[9px] font-bold text-stone-400 uppercase tracking-wide block">JazzCash Account</span>
-                        <p className="font-black text-sm text-stone-850">0309-2184760</p>
-                        <p className="text-[9px] text-stone-500 font-bold">Account Name: Naeemi Fragrances</p>
+                      <div className="p-3 bg-white border border-[#b88e38]/20 rounded-xl space-y-0.5 shadow-xs">
+                        <span className="text-[9px] font-bold text-[#8c671d] uppercase">JazzCash Account</span>
+                        <p className="font-bold text-sm text-[#1c1917]">0309-2184760</p>
+                        <p className="text-[10px] text-[#78716c]">Account Title: Naeemi Fragrances</p>
                       </div>
                     )}
 
                     {paymentMethod === "BANK" && (
-                      <div className="p-3 bg-white/70 border border-stone-200/50 rounded-xl space-y-1">
-                        <span className="text-[9px] font-bold text-stone-400 uppercase tracking-wide block">Bank Account Details</span>
-                        <p className="font-bold text-stone-800 text-xs">Allied Bank Limited (ABL)</p>
-                        <p className="font-black text-sm text-stone-850">Account #: 0110002030405</p>
-                        <p className="text-[9px] text-stone-500 font-bold">Account Title: Naeemi Fragrance | Branch Code: 0546</p>
+                      <div className="p-3 bg-white border border-[#b88e38]/20 rounded-xl space-y-0.5 shadow-xs">
+                        <span className="text-[9px] font-bold text-[#8c671d] uppercase">Allied Bank Limited (ABL)</span>
+                        <p className="font-bold text-sm text-[#1c1917]">Account #: 0110002030405</p>
+                        <p className="text-[10px] text-[#78716c]">Title: Naeemi Fragrance | Branch: 0546</p>
                       </div>
                     )}
 
-                    <p className="text-[10px] text-stone-500 font-medium pt-1">
-                      After transferring, please upload the payment confirmation screenshot or receipt slip below:
+                    <p className="text-[10px] text-[#57534e] pt-1 font-light">
+                      After transfer, attach your transaction screenshot below for verification:
                     </p>
                   </div>
 
-                  <div className="space-y-1.5 border-t border-stone-200/40 pt-3">
-                    <label className="text-[9px] font-extrabold text-stone-500 uppercase tracking-widest block font-sans">Upload Payment Receipt</label>
+                  <div className="space-y-1.5 border-t border-[#b88e38]/15 pt-3">
+                    <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                      Upload Receipt Slip
+                    </label>
                     <input
                       type="file"
                       accept="image/*"
                       onChange={handleSlipUpload}
-                      className="w-full text-xs text-stone-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-bold file:bg-amber-700 file:text-white file:cursor-pointer hover:file:bg-amber-800"
+                      className="w-full text-xs text-[#57534e] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-[10px] file:font-semibold file:bg-[#b88e38] file:text-white file:cursor-pointer hover:file:bg-[#9d7729]"
                       required
                     />
                     {uploadingSlip && (
-                      <p className="text-[10px] font-bold text-amber-700 animate-pulse">Uploading receipt screenshot...</p>
+                      <p className="text-[10px] text-[#8c671d] animate-pulse">Uploading receipt...</p>
                     )}
                     {paymentSlipUrl && (
-                      <p className="text-[10px] font-bold text-emerald-700 flex items-center gap-1">Receipt screenshot linked successfully.</p>
+                      <p className="text-[10px] text-emerald-700 flex items-center gap-1 font-semibold">
+                        Receipt linked successfully.
+                      </p>
                     )}
                     {paymentSlipError && (
-                      <p className="text-[10px] font-bold text-rose-700" role="alert">{paymentSlipError}</p>
+                      <p className="text-[10px] text-rose-600" role="alert">{paymentSlipError}</p>
                     )}
                   </div>
                 </div>
@@ -550,22 +596,21 @@ export default function CheckoutPage() {
             </div>
 
             {/* 5. Order Notes */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-850 text-sm border-b border-stone-200/20 pb-2 flex items-center gap-2 font-serif">
-                <span className="p-1 bg-amber-500/10 text-amber-700 rounded-lg text-[10px] font-black w-6 h-6 flex items-center justify-center">5</span>
-                Order Notes
+            <div className="p-6 rounded-3xl bg-white border border-[#b88e38]/20 space-y-3 shadow-sm text-left">
+              <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-[#faf8f5] border border-[#b88e38]/40 text-[#8c671d] text-[10px] font-bold flex items-center justify-center">
+                  5
+                </span>
+                Order Notes (Optional)
               </h3>
               
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold text-stone-400 uppercase tracking-widest block font-sans">Special Instructions</label>
-                <textarea
-                  rows={2}
-                  placeholder="e.g. Leave package at the reception desk, call before arriving, etc..."
-                  value={orderNotes}
-                  onChange={(e) => setOrderNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs bg-white/70 border border-stone-200 rounded-xl focus:outline-none focus:border-amber-550 font-medium resize-none shadow-xs"
-                />
-              </div>
+              <textarea
+                rows={2}
+                placeholder="e.g. Call before delivery, leave with neighbor, preferred delivery timing..."
+                value={orderNotes}
+                onChange={(e) => setOrderNotes(e.target.value)}
+                className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38] resize-none"
+              />
             </div>
 
           </form>
@@ -573,113 +618,125 @@ export default function CheckoutPage() {
           {/* RIGHT COLUMN: Order summary, coupons, total calculations */}
           <div className="lg:col-span-5 space-y-6">
             
-            {/* 6. Order Summary */}
-            <div className="glass-panel p-6 rounded-3xl border border-white/50 space-y-4 shadow-sm">
-              <h3 className="font-bold text-stone-850 text-sm border-b border-stone-200/20 pb-2 font-serif">Order Summary</h3>
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#b88e38]/30 space-y-5 shadow-lg text-left">
+              <h3 className="font-royal font-bold text-sm text-[#1c1917] uppercase tracking-widest border-b border-[#b88e38]/15 pb-3">
+                Order Summary
+              </h3>
 
               {/* Items List */}
-              <div className="divide-y divide-stone-200/30 max-h-64 overflow-y-auto pr-1">
+              <div className="divide-y divide-[#b88e38]/15 max-h-64 overflow-y-auto pr-1 space-y-2">
                 {cart.map((item) => (
-                  <div key={item.product.id} className="py-3.5 flex gap-3.5 items-center">
-                    {/* Miniature product image with proper image fallback */}
-                    <div className="w-14 h-14 rounded-xl border shrink-0 overflow-hidden bg-stone-100 flex items-center justify-center relative shadow-xs">
-                      {item.product.imageUrl && item.product.imageUrl.startsWith("linear-gradient") ? (
-                        <div className="absolute inset-0" style={{ background: item.product.imageUrl }} />
-                      ) : (
-                        <Image
-                          src={item.product.imageUrl}
-                          alt={item.product.name}
-                          fill
-                          sizes="56px"
-                          unoptimized={Boolean(item.product.imageUrl?.startsWith("data:"))}
-                          className="object-cover"
-                        />
-                      )}
+                  <div key={item.product.id} className="pt-2 pb-1 flex gap-3.5 items-center">
+                    <div className="w-13 h-15 rounded-xl border border-[#b88e38]/15 shrink-0 overflow-hidden bg-[#faf8f5] flex items-center justify-center relative shadow-xs">
+                      <Image
+                        src={item.product.imageUrl || "/heroimg.webp"}
+                        alt={item.product.name}
+                        fill
+                        sizes="52px"
+                        unoptimized={Boolean(item.product.imageUrl?.startsWith("data:"))}
+                        className="object-contain p-1"
+                      />
                     </div>
                     
-                    <div className="flex-grow min-w-0 text-xs space-y-0.5">
-                      <h4 className="font-extrabold text-stone-850 truncate">{item.product.name}</h4>
-                      <p className="text-[10px] text-stone-450 font-bold">
-                        {item.product.volume} - Qty {item.quantity}
+                    <div className="flex-grow min-w-0 text-left">
+                      <h4 className="font-serif font-bold text-[#1c1917] text-xs truncate">{item.product.name}</h4>
+                      <p className="text-[10px] text-[#78716c]">
+                        {item.product.volume || "50ml"} • Qty {item.quantity}
                       </p>
                     </div>
-                    <span className="text-xs font-bold text-stone-800 shrink-0">
+
+                    <span className="text-xs font-semibold text-[#8c671d] shrink-0">
                       Rs. {(item.product.price * item.quantity).toLocaleString()}
                     </span>
                   </div>
                 ))}
               </div>
 
-              {/* Promo Code Coupon Panel */}
-              <form onSubmit={handleApplyCoupon} className="pt-3 border-t border-stone-200/30 space-y-2">
-                <label className="text-[9px] font-extrabold text-stone-500 uppercase tracking-widest block flex items-center gap-1 font-sans">
-                  <Ticket className="w-3.5 h-3.5 text-amber-600" /> Promo Code
+              {/* Voucher Code Panel */}
+              <form onSubmit={handleApplyCoupon} className="pt-3 border-t border-[#b88e38]/15 space-y-2">
+                <label className="text-[10px] font-bold text-[#8c671d] uppercase tracking-wider block font-royal flex items-center gap-1.5">
+                  <Ticket className="w-3.5 h-3.5 text-[#b88e38]" />
+                  Discount / Promo Code
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="text"
-                    placeholder="Enter coupon e.g. NAEEMI10"
+                    placeholder="e.g. NAEEMI10"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 text-xs bg-white border border-stone-200 rounded-xl focus:outline-none uppercase font-semibold"
+                    className="flex-1 px-3.5 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38] uppercase font-semibold"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-stone-850 hover:bg-stone-750 text-white font-bold text-xs rounded-xl transition-colors shadow-xs"
+                    className="px-5 py-2.5 gold-btn-outline font-semibold text-xs rounded-xl transition-all cursor-pointer"
                   >
                     Apply
                   </button>
                 </div>
                 {couponMessage && (
-                  <p className={`text-[10px] font-bold ${couponError ? "text-rose-600" : "text-emerald-700"}`}>
+                  <p className={`text-[10px] font-medium ${couponError ? "text-rose-600" : "text-[#8c671d]"}`}>
                     {couponMessage}
                   </p>
                 )}
               </form>
 
-              {/* Calculations list */}
-              <div className="pt-3 border-t border-stone-200/30 space-y-2 text-xs text-stone-600 font-semibold font-sans">
+              {/* Calculations breakdown */}
+              <div className="pt-3 border-t border-[#b88e38]/15 space-y-2.5 text-xs text-[#57534e]">
                 <div className="flex justify-between items-center">
                   <span>Cart Subtotal</span>
-                  <span>Rs. {cartTotal.toLocaleString()}</span>
+                  <span className="text-[#1c1917] font-semibold">Rs. {cartTotal.toLocaleString()}</span>
                 </div>
                 
                 {appliedDiscount > 0 && (
-                  <div className="flex justify-between items-center text-emerald-700 font-bold">
-                    <span>Discount Coupon ({appliedDiscount}%)</span>
+                  <div className="flex justify-between items-center text-[#8c671d] font-semibold">
+                    <span>Discount Voucher ({appliedDiscount}%)</span>
                     <span>- Rs. {discountAmount.toLocaleString()}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between items-center">
-                  <span>Shipping Fee</span>
-                  <span>{shippingFee === 0 ? "FREE" : `Rs. ${shippingFee}`}</span>
+                  <span>Shipping</span>
+                  <span className="text-[#1c1917] font-semibold">
+                    {shippingFee === 0 ? "Free Delivery (Over Rs. 6,000)" : `Rs. ${shippingFee}`}
+                  </span>
                 </div>
 
-                <div className="border-t border-stone-200/50 pt-2.5 flex justify-between items-center text-stone-850 font-black">
-                  <span className="text-sm">Total Amount</span>
-                  <span className="text-base text-amber-800 font-serif">Rs. {finalTotal.toLocaleString()}</span>
+                <div className="border-t border-[#b88e38]/20 pt-3 flex justify-between items-center text-[#1c1917]">
+                  <span className="font-royal text-sm uppercase tracking-wider font-bold">
+                    Total Amount
+                  </span>
+                  <span className="text-xl font-bold text-[#1c1917]">
+                    Rs. {finalTotal.toLocaleString()}
+                  </span>
                 </div>
               </div>
 
-              {/* 7. Place Order Button */}
+              {/* Submit Button */}
               <div className="pt-2">
                 <button
                   type="submit"
                   form="checkout-form"
                   disabled={checkoutLoading || uploadingSlip}
-                  className="w-full py-4 rounded-2xl gold-btn font-extrabold text-xs tracking-wider uppercase shadow-md disabled:bg-stone-300 disabled:shadow-none"
+                  className="w-full py-4 rounded-xl gold-btn font-bold text-xs tracking-wider uppercase shadow-md cursor-pointer flex items-center justify-center gap-2 text-white disabled:opacity-50"
                 >
-                  {checkoutLoading
-                    ? "Processing Order..."
-                    : `Confirm & Place Order`}
+                  {checkoutLoading ? (
+                    <>
+                      <Loader className="w-4 h-4 animate-spin text-white" />
+                      <span>Placing Order...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-3.5 h-3.5 text-white" />
+                      <span>Place Order</span>
+                    </>
+                  )}
                 </button>
               </div>
 
-              {/* Safety notice */}
-              <div className="flex items-center gap-1.5 justify-center text-[10px] text-stone-400 font-bold uppercase tracking-wider pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                Secure Checkout Guarantee
+              {/* Trust statement */}
+              <div className="flex items-center gap-2 justify-center text-[10px] text-[#78716c] uppercase tracking-wider pt-1">
+                <ShieldCheck className="w-4 h-4 text-[#8c671d]" />
+                <span>100% Safe & Secure Checkout</span>
               </div>
             </div>
             

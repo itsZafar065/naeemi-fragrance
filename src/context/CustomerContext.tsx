@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 interface Customer {
   id: string;
@@ -27,9 +28,18 @@ const CustomerContext = createContext<CustomerContextType | undefined>(undefined
 export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [loading, setLoading] = useState(true);
+  const pathname = usePathname() || "";
 
-  // Check customer session on mount
+  // Check customer session only on routes that use customer auth
   useEffect(() => {
+    const needsCustomerSession =
+      pathname.startsWith("/profile") || pathname.startsWith("/checkout");
+
+    if (!needsCustomerSession) {
+      setLoading(false);
+      return;
+    }
+
     async function checkSession() {
       try {
         const response = await fetch("/api/customer/auth");
@@ -39,14 +49,14 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             setCustomer(data.customer);
           }
         }
-      } catch (err) {
+      } catch {
         console.error("Failed to load customer session.");
       } finally {
         setLoading(false);
       }
     }
     checkSession();
-  }, []);
+  }, [pathname]);
 
   const login = async (email: string, password: string) => {
     try {

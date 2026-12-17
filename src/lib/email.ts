@@ -158,8 +158,25 @@ export async function sendWelcomeEmail(email: string, name: string) {
   return sendMailHelper(email, "Welcome to Naeemi Fragrance - Naam Hai Mohabbat Ka", emailBaseTemplate(title, content));
 }
 
+export interface EmailOrderItem {
+  name: string;
+  quantity: number;
+  price: number;
+  volume?: string;
+}
+
+export interface EmailOrder {
+  id: string;
+  customerName: string;
+  customerEmail?: string;
+  customerAddress: string;
+  customerPhone?: string;
+  items: EmailOrderItem[];
+  totalAmount: number;
+}
+
 // 4. Send Order Confirmation Email
-export async function sendOrderConfirmation(email: string, order: any) {
+export async function sendOrderConfirmation(email: string, order: EmailOrder) {
   const title = "Order Placed Successfully";
   const safeOrderId = escapeHtml(order.id);
   const safeCustomerName = escapeHtml(order.customerName);
@@ -168,7 +185,7 @@ export async function sendOrderConfirmation(email: string, order: any) {
   
   const itemsListHtml = order.items
     .map(
-      (item: any) => `
+      (item: EmailOrderItem) => `
     <tr style="border-bottom: 1px solid #e8dec9;">
       <td style="padding: 10px 0; font-weight: bold; color: #1c1917;">${escapeHtml(item.name)} <span style="color: #8a827c; font-weight: 500;">x${escapeHtml(item.quantity)}</span></td>
       <td style="padding: 10px 0; text-align: right; font-weight: bold; color: #1c1917;">Rs. ${(item.price * item.quantity).toLocaleString()}</td>
@@ -216,7 +233,7 @@ export async function sendOrderConfirmation(email: string, order: any) {
 }
 
 // 5. Send Order Status Notification (Shipped, Completed/Delivered, Cancelled)
-export async function sendOrderStatusEmail(order: any, status: string) {
+export async function sendOrderStatusEmail(order: EmailOrder, status: string) {
   const safeStatus = escapeHtml(status);
   const safeOrderId = escapeHtml(order.id);
   const safeCustomerName = escapeHtml(order.customerName);
@@ -276,6 +293,10 @@ export async function sendOrderStatusEmail(order: any, status: string) {
         <p>Your order <strong>${safeOrderId}</strong> status has been updated to: <strong>${safeStatus}</strong>.</p>
       `;
       break;
+  }
+
+  if (!order.customerEmail) {
+    return false;
   }
 
   return sendMailHelper(order.customerEmail, subject, emailBaseTemplate(title, content));

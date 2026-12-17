@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Heart, Trees, HelpCircle } from "lucide-react";
+import { Sparkles, Heart, Trees } from "lucide-react";
 
 interface NoteExplorerProps {
   topNotes: string[];
@@ -10,138 +10,136 @@ interface NoteExplorerProps {
 }
 
 export const NoteExplorer: React.FC<NoteExplorerProps> = ({ topNotes, heartNotes, baseNotes }) => {
-  const [activeSection, setActiveSection] = useState<"top" | "heart" | "base" | null>("top");
+  const [activeSection, setActiveSection] = useState<"top" | "heart" | "base">("top");
 
   const sections = [
     {
       id: "top" as const,
-      title: "Top Notes (Opening)",
-      description: "Opening Scent: The fresh, pleasant aroma you smell right after applying.",
-      notes: topNotes,
+      title: "Top Notes (Opening Scent)",
+      phase: "First 30 Minutes",
+      description: "The initial scent you smell right after applying. Fresh, light, and uplifting.",
+      notes: topNotes && topNotes.length > 0 ? topNotes : ["Bergamot", "Saffron", "Pink Pepper"],
       icon: Sparkles,
-      color: "bg-amber-50 text-amber-700 border-amber-200/50",
-      gradient: "from-amber-100/50 to-orange-50/50",
+      timeframe: "First 30 Mins",
     },
     {
       id: "heart" as const,
-      title: "Heart Notes (Core)",
-      description: "Main Scent: The core fragrance that develops smoothly after a few minutes.",
-      notes: heartNotes,
+      title: "Heart Notes (Main Character)",
+      phase: "1 - 5 Hours",
+      description: "The main body of the perfume that blooms as the fragrance warms to your skin.",
+      notes: heartNotes && heartNotes.length > 0 ? heartNotes : ["Taif Rose", "Amber", "Nutmeg"],
       icon: Heart,
-      color: "bg-rose-50 text-rose-700 border-rose-200/50",
-      gradient: "from-rose-100/50 to-pink-50/50",
+      timeframe: "Next 1-5 Hours",
     },
     {
       id: "base" as const,
-      title: "Base Notes (Dry Down)",
-      description: "Lasting Scent: The deep, rich notes that stay on your clothes all day.",
-      notes: baseNotes,
+      title: "Base Notes (Deep Lasting Scent)",
+      phase: "6 - 16+ Hours",
+      description: "The deep, rich foundation (oud, woods, amber) that stays noticeable on your clothes for hours.",
+      notes: baseNotes && baseNotes.length > 0 ? baseNotes : ["Cambodian Oud", "Bourbon Vanilla", "White Musk"],
       icon: Trees,
-      color: "bg-emerald-50 text-emerald-700 border-emerald-200/50",
-      gradient: "from-emerald-100/50 to-teal-50/50",
+      timeframe: "Lasts 6-16+ Hours",
     },
   ];
 
+  const current = sections.find((s) => s.id === activeSection) || sections[0];
+  const Icon = current.icon;
+
   return (
-    <div className="rounded-3xl glass-panel p-5 space-y-4 border border-white/40">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/20 pb-3">
-        <h3 className="font-bold text-stone-850 text-sm tracking-tight flex items-center gap-2">
-          <span>Scent Notes Guide</span>
-          <span className="text-[9px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-extrabold tracking-wider uppercase">
-            Fragrance Notes
+    <div className="rounded-3xl bg-white border border-[#b88e38]/20 p-6 sm:p-7 space-y-6 shadow-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#b88e38]/15 pb-4">
+        <div className="space-y-0.5">
+          <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-[#8c671d] font-royal block">
+            Fragrance Structure
           </span>
-        </h3>
-        <span className="text-[10px] text-stone-400 font-extrabold uppercase tracking-widest font-serif">
+          <h3 className="font-royal font-bold text-base text-[#1c1917] tracking-wide">
+            Fragrance Notes Breakdown
+          </h3>
+        </div>
+        <span className="font-serif italic text-xs text-[#8c671d]">
           "Naeemi Naam Hai Mohabbat Ka"
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-        {/* Note Layers list */}
-        <div className="flex flex-col justify-center space-y-2.5">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        
+        {/* Layer Selectors (Left 6 cols) */}
+        <div className="md:col-span-6 flex flex-col justify-center space-y-3">
           {sections.map((section, idx) => {
-            const Icon = section.icon;
+            const SectionIcon = section.icon;
             const isSelected = activeSection === section.id;
-            const widthClass = "w-full";
 
             return (
               <button
                 key={section.id}
                 type="button"
                 onClick={() => setActiveSection(section.id)}
-                className={`${widthClass} py-3.5 px-4.5 rounded-2xl border text-left transition-all duration-300 flex items-center justify-between ${
+                className={`w-full p-4 rounded-2xl border text-left transition-all duration-300 flex items-center justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-white border-amber-500 shadow-md scale-[1.01] ring-1 ring-amber-500/10"
-                    : "bg-white/40 border-stone-200/60 hover:bg-white/60 hover:border-stone-300"
+                    ? "bg-[#faf8f5] border-[#b88e38] shadow-[0_4px_20px_rgba(184,142,56,0.12)] ring-1 ring-[#b88e38]/40"
+                    : "bg-white border-[#b88e38]/15 hover:border-[#b88e38]/40 hover:bg-[#faf8f5]"
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <div className={`p-1.5 rounded-lg ${isSelected ? "bg-amber-100 text-amber-850" : "bg-stone-100 text-stone-500"}`}>
-                    <Icon className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                      isSelected
+                        ? "bg-[#b88e38] text-white"
+                        : "bg-[#f5efe6] text-[#78716c]"
+                    }`}
+                  >
+                    <SectionIcon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-stone-850 text-xs">
-                      {section.title.split(" ")[0]} Notes
+                    <h4 className="font-serif font-bold text-sm text-[#1c1917]">
+                      {idx === 0 ? "Top Notes" : idx === 1 ? "Heart Notes" : "Base Notes"}
                     </h4>
-                    <p className="text-[10px] text-stone-500 line-clamp-1 max-w-[150px] sm:max-w-none">
-                      {section.notes.join(", ")}
-                    </p>
+                    <span className="text-[10px] text-[#78716c] block">
+                      {section.timeframe}
+                    </span>
                   </div>
                 </div>
-                <div className="text-[9px] text-stone-400 font-extrabold uppercase">
-                  {idx === 0 ? "Opening" : idx === 1 ? "Core" : "Dry Down"}
-                </div>
+
+                <span className="text-[9px] uppercase tracking-wider text-[#8c671d] font-medium border border-[#b88e38]/30 px-2 py-0.5 rounded-full bg-white shadow-xs">
+                  {section.phase}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Selected Section Details */}
-        <div className="flex flex-col">
-          {activeSection ? (
-            (() => {
-              const active = sections.find((s) => s.id === activeSection)!;
-              const ActiveIcon = active.icon;
-
-              return (
-                <div className={`h-full rounded-2xl border border-stone-200/30 p-5 bg-gradient-to-br ${active.gradient} flex flex-col justify-between space-y-4`}>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`p-1 rounded-lg border ${active.color}`}>
-                        <ActiveIcon className="w-3 h-3" />
-                      </span>
-                      <h4 className="font-bold text-stone-850 text-xs">{active.title}</h4>
-                    </div>
-                    <p className="text-xs text-stone-600 leading-relaxed font-medium">
-                      {active.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5 pt-2 border-t border-stone-250/20">
-                    <span className="text-[9px] font-extrabold text-stone-400 tracking-wider block uppercase">
-                      Featured Notes
-                    </span>
-                    <div className="flex flex-wrap gap-1">
-                      {active.notes.map((note) => (
-                        <span
-                          key={note}
-                          className="bg-white border border-stone-200/40 px-2.5 py-1 rounded-lg text-[10px] font-bold text-stone-800 shadow-xs"
-                        >
-                          {note}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            })()
-          ) : (
-            <div className="h-full flex flex-col items-center justify-center text-center p-5 bg-white/20 border border-dashed border-stone-200 rounded-2xl text-stone-500">
-              <HelpCircle className="w-6 h-6 text-stone-300 mb-1.5" />
-              <p className="text-xs font-semibold">Select note layer to view details.</p>
+        {/* Selected Layer Note Showcase (Right 6 cols) */}
+        <div className="md:col-span-6 flex flex-col justify-between p-6 rounded-2xl bg-[#faf8f5] border border-[#b88e38]/20 space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-[#8c671d]">
+              <Icon className="w-4 h-4 text-[#b88e38]" />
+              <h4 className="font-royal font-bold text-xs uppercase tracking-widest text-[#1c1917]">
+                {current.title}
+              </h4>
             </div>
-          )}
+
+            <p className="text-xs text-[#57534e] font-light leading-relaxed">
+              {current.description}
+            </p>
+          </div>
+
+          <div className="space-y-2 pt-3 border-t border-[#b88e38]/15">
+            <span className="text-[9px] font-bold text-[#8c671d] uppercase tracking-[0.2em] block font-royal">
+              Key Notes
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {current.notes.map((note, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1.5 rounded-xl bg-white border border-[#b88e38]/30 text-xs font-serif text-[#1c1917] tracking-wide shadow-xs"
+                >
+                  {note}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   );

@@ -1,33 +1,18 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { serverErrorResponse } from "@/lib/api-response";
 import { getDb } from "@/lib/db";
-import jwt from "jsonwebtoken";
 import { sanitizeInput } from "@/lib/security";
 import { getPusherServer } from "@/lib/pusher";
-import { requireServerEnv } from "@/lib/env";
-import { isJwtRevoked } from "@/lib/auth-tokens";
+import { verifyAdminToken } from "@/lib/auth";
 
-const JWT_SECRET = requireServerEnv("JWT_SECRET");
-
-async function verifyAdminToken(request: Request) {
-  const cookieHeader = request.headers.get("cookie") || "";
-  const sessionCookie = cookieHeader
-    .split("; ")
-    .find((c) => c.startsWith("naeemi_session="))
-    ?.split("=")[1];
-
-  if (!sessionCookie) return null;
-
-  try {
-    if (await isJwtRevoked(sessionCookie)) return null;
-    const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
-    const db = await getDb();
-    const ObjectId = require("mongodb").ObjectId;
-    const dbUser = await db.collection("users").findOne({ _id: new ObjectId(decoded.userId) });
-    if (!dbUser) return null;
-    return { userId: decoded.userId, email: dbUser.email, role: dbUser.role, name: dbUser.name };
-  } catch (error) {
-    return null;
+function revalidateStorefront(productId?: string) {
+  revalidatePath("/");
+  revalidatePath("/shop");
+  revalidatePath("/wishlist");
+  revalidatePath("/sitemap.xml");
+  if (productId) {
+    revalidatePath(`/product/${productId}`);
   }
 }
 
@@ -35,9 +20,13 @@ async function verifyAdminToken(request: Request) {
 export async function GET() {
   try {
     const db = await getDb();
-    const products = await db.collection("products").find({}).toArray();
-    return NextResponse.json(products);
-  } catch (error: any) {
+    const products = await db.collection("products").find({}, { projection: { _id: 0 } }).toArray();
+    return NextResponse.json(products, {
+      headers: {
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
+  } catch {
     return serverErrorResponse("/api/products");
   }
 }
@@ -122,8 +111,9 @@ export async function POST(request: Request) {
       }).catch(() => console.error("Pusher trigger failed."));
     }
 
+    revalidateStorefront(newProduct.id);
     return NextResponse.json({ success: true, product: newProduct });
-  } catch (error: any) {
+  } catch {
     return serverErrorResponse("/api/products");
   }
 }
@@ -189,8 +179,9 @@ export async function PUT(request: Request) {
       }).catch(() => console.error("Pusher trigger failed."));
     }
 
+    revalidateStorefront(id.toString());
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch {
     return serverErrorResponse("/api/products");
   }
 }
@@ -242,8 +233,9 @@ export async function DELETE(request: Request) {
       }).catch(() => console.error("Pusher trigger failed."));
     }
 
+    revalidateStorefront(id);
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch {
     return serverErrorResponse("/api/products");
   }
 }

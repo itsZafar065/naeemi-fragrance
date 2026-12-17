@@ -2,33 +2,7 @@ import { NextResponse } from "next/server";
 import { serverErrorResponse } from "@/lib/api-response";
 import { getDb } from "@/lib/db";
 import { sanitizeInput } from "@/lib/security";
-import jwt from "jsonwebtoken";
-import { requireServerEnv } from "@/lib/env";
-import { isJwtRevoked } from "@/lib/auth-tokens";
-
-const JWT_SECRET = requireServerEnv("JWT_SECRET");
-
-async function verifyAdminToken(request: Request) {
-  const cookieHeader = request.headers.get("cookie") || "";
-  const sessionCookie = cookieHeader
-    .split("; ")
-    .find((c) => c.startsWith("naeemi_session="))
-    ?.split("=")[1];
-
-  if (!sessionCookie) return null;
-
-  try {
-    if (await isJwtRevoked(sessionCookie)) return null;
-    const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
-    const db = await getDb();
-    const ObjectId = require("mongodb").ObjectId;
-    const dbUser = await db.collection("users").findOne({ _id: new ObjectId(decoded.userId) });
-    if (!dbUser) return null;
-    return { userId: decoded.userId, email: dbUser.email, role: dbUser.role, name: dbUser.name };
-  } catch (error) {
-    return null;
-  }
-}
+import { verifyAdminToken } from "@/lib/auth";
 
 // GET all coupons (Admin check only)
 export async function GET(request: Request) {

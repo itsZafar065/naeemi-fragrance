@@ -25,11 +25,11 @@ export async function GET(request: Request) {
     }
 
     if (!sessionCookie) {
-      return NextResponse.json({ authenticated: false }, { status: 401 });
+      return NextResponse.json({ authenticated: false }, { status: 200 });
     }
 
     if (await isJwtRevoked(sessionCookie)) {
-      return NextResponse.json({ authenticated: false }, { status: 401 });
+      return NextResponse.json({ authenticated: false }, { status: 200 });
     }
 
     const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     const dbUser = await db.collection("users").findOne({ _id: new ObjectId(decoded.userId) });
     
     if (!dbUser) {
-      const response = NextResponse.json({ authenticated: false }, { status: 401 });
+      const response = NextResponse.json({ authenticated: false }, { status: 200 });
       response.cookies.delete("naeemi_session");
       return response;
     }
@@ -52,14 +52,14 @@ export async function GET(request: Request) {
         role: dbUser.role,
         name: dbUser.name,
       },
-    });
+    }, { status: 200 });
   } catch (error: any) {
     const isJwtError = error?.name === "JsonWebTokenError" || error?.name === "TokenExpiredError";
-    const response = NextResponse.json({ authenticated: false }, { status: 401 });
+    const response = NextResponse.json({ authenticated: false }, { status: 200 });
     if (isJwtError) {
       try {
         response.cookies.delete("naeemi_session");
-      } catch (e) {}
+      } catch {}
     }
     return response;
   }

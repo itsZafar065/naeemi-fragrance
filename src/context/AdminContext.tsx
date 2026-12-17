@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { getPusherClient } from "@/lib/pusher";
 
 export interface PerfumeVariant {
@@ -89,6 +90,26 @@ export interface SystemLog {
   details: string;
 }
 
+export interface RegisteredCustomer {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  address?: string;
+  createdAt?: string;
+}
+
+export interface NewStaffInput {
+  name: string;
+  email: string;
+  password: string;
+  role: "Owner" | "Admin" | "Manager";
+}
+
+function getErrorMessage(err: unknown, fallback = "An unexpected error occurred."): string {
+  return err instanceof Error ? err.message : fallback;
+}
+
 interface AdminContextType {
   products: Perfume[];
   orders: Order[];
@@ -97,7 +118,7 @@ interface AdminContextType {
   adminUser: AdminUser | null;
   systemLogs: SystemLog[];
   loading: boolean;
-  registeredCustomers: any[];
+  registeredCustomers: RegisteredCustomer[];
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<void>;
@@ -111,7 +132,7 @@ interface AdminContextType {
   deleteCoupon: (code: string) => Promise<{ success: boolean; error?: string }>;
   updateSettings: (settings: Partial<StoreSettings>, saveToDb?: boolean) => void;
   staffUsers: AdminUser[];
-  addStaff: (user: any) => Promise<{ success: boolean; error?: string }>;
+  addStaff: (user: NewStaffInput) => Promise<{ success: boolean; error?: string }>;
   deleteStaff: (email: string) => Promise<{ success: boolean; error?: string }>;
 }
 
@@ -139,15 +160,23 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
   const [systemLogs, setSystemLogs] = useState<SystemLog[]>([]);
   const [staffUsers, setStaffUsers] = useState<AdminUser[]>([]);
-  const [registeredCustomers, setRegisteredCustomers] = useState<any[]>([]);
+  const [registeredCustomers, setRegisteredCustomers] = useState<RegisteredCustomer[]>([]);
   const [loading, setLoading] = useState(true);
+  const pathname = usePathname() || "";
 
   const settingsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Load Initial Public Data & Check Session in parallel (concurrency optimization)
+  // Load route-appropriate data only where needed (prevents 3+ DB calls on every public page)
   useEffect(() => {
-    // Populate cached admin user from localStorage on client mount if available
-    if (typeof window !== "undefined") {
+    const isAdminRoute = pathname.startsWith("/naeemi-fragrance-secure-vault-admin-portal");
+    const isCheckoutRoute = pathname.startsWith("/checkout");
+
+    if (!isAdminRoute && !isCheckoutRoute) {
+      setLoading(false);
+      return;
+    }
+
+    if (isAdminRoute && typeof window !== "undefined") {
       try {
         const stored = localStorage.getItem("naeemi_admin_user");
         if (stored) {
@@ -159,10 +188,20 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     async function initData() {
       try {
         setLoading(true);
-        const [prodRes, settingsRes, couponsRes, sessionRes] = await Promise.all([
+        if (isCheckoutRoute) {
+          const settingsRes = await fetch("/api/settings");
+          if (settingsRes.ok) {
+            const settingsData = await settingsRes.json();
+            if (settingsData && Object.keys(settingsData).length > 0) {
+              setSettings(settingsData);
+            }
+          }
+          return;
+        }
+
+        const [prodRes, settingsRes, sessionRes] = await Promise.all([
           fetch("/api/products"),
           fetch("/api/settings"),
-          fetch("/api/coupons"),
           fetch("/api/auth/session")
         ]);
 
@@ -178,11 +217,6 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           }
         }
 
-        if (couponsRes.ok) {
-          const couponsData = await couponsRes.json();
-          setCoupons(couponsData);
-        }
-
         if (sessionRes.ok) {
           const sessionData = await sessionRes.json();
           if (sessionData.authenticated) {
@@ -194,9 +228,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             }
             
             // Trigger parallel fetch of authenticated admin dashboard records
-            const [ordersRes, staffRes] = await Promise.all([
+            const [ordersRes, staffRes, couponsRes] = await Promise.all([
               fetch("/api/orders"),
-              fetch("/api/admins")
+              fetch("/api/admins"),
+              fetch("/api/coupons")
             ]);
 
             if (ordersRes.ok) {
@@ -209,6 +244,11 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             if (staffRes.ok) {
               const staffData = await staffRes.json();
               setStaffUsers(staffData || []);
+            }
+
+            if (couponsRes.ok) {
+              const couponsData = await couponsRes.json();
+              setCoupons(couponsData);
             }
           } else {
             setAdminUser(null);
@@ -233,7 +273,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
     initData();
-  }, []);
+  }, [pathname]);
 
   const fetchAdminData = async () => {
     try {
@@ -349,8 +389,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       await fetchAdminData();
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -412,8 +452,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const data = await res.json();
       setProducts([...products, data.product]);
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -432,8 +472,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setProducts(products.map((p) => (p.id === id ? { ...p, ...updatedProduct } : p)));
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -450,8 +490,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setProducts(products.filter((p) => p.id !== id));
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -502,8 +542,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setProducts(updatedProducts);
 
       return { success: true, orderId: data.orderId };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -522,8 +562,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setOrders(orders.map((o) => (o.id === orderId ? { ...o, status } : o)));
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -559,8 +599,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setCoupons([...coupons, coupon]);
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -577,8 +617,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setCoupons(coupons.filter((c) => c.code !== code));
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -604,7 +644,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }, 1000);
   };
 
-  const addStaff = async (user: any): Promise<{ success: boolean; error?: string }> => {
+  const addStaff = async (user: NewStaffInput): Promise<{ success: boolean; error?: string }> => {
     try {
       const res = await fetch("/api/admins", {
         method: "POST",
@@ -620,8 +660,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const data = await res.json();
       setStaffUsers([...staffUsers, data.user]);
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 
@@ -638,8 +678,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       setStaffUsers(staffUsers.filter((u) => u.email !== email));
       return { success: true };
-    } catch (err: any) {
-      return { success: false, error: err.message };
+    } catch (err: unknown) {
+      return { success: false, error: getErrorMessage(err) };
     }
   };
 

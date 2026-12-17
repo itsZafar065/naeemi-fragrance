@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import { serverErrorResponse } from "@/lib/api-response";
 import { rateLimitKey } from "@/lib/security";
 import { getDb } from "@/lib/db";
-import { requireServerEnv } from "@/lib/env";
-import { isJwtRevoked } from "@/lib/auth-tokens";
-import jwt from "jsonwebtoken";
+import { verifyAdminToken } from "@/lib/auth";
 import path from "path";
 
 const FILE_SIGNATURES: Record<string, number[][]> = {
@@ -26,26 +24,8 @@ export async function POST(request: Request) {
     const clientIp = request.headers.get("x-forwarded-for") || "127.0.0.1";
 
     // Detect if requester is an authenticated admin/staff
-    let isAdmin = false;
-    const cookieHeader = request.headers.get("cookie") || "";
-    const sessionCookie = cookieHeader
-      .split("; ")
-      .find((c) => c.startsWith("naeemi_session="))
-      ?.split("=")[1];
-
-    if (sessionCookie) {
-      try {
-        if (!(await isJwtRevoked(sessionCookie))) {
-          const JWT_SECRET = requireServerEnv("JWT_SECRET");
-          const decoded = jwt.verify(sessionCookie, JWT_SECRET) as any;
-          if (decoded && (decoded.role === "Owner" || decoded.role === "Admin" || decoded.role === "Manager")) {
-            isAdmin = true;
-          }
-        }
-      } catch {
-        // Fallback to normal customer flow if token invalid
-      }
-    }
+    const admin = await verifyAdminToken(request);
+    const isAdmin = Boolean(admin);
 
     // Rate limiting: Admins get high allowance (150/15m), guests get 30/hour
     const rateLimitLimit = isAdmin ? 150 : 30;

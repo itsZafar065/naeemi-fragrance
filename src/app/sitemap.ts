@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { getProducts } from "@/lib/products";
 
 const routes = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -12,14 +13,24 @@ const routes = [
   { path: "/privacy-policy", priority: 0.4, changeFrequency: "yearly" },
 ] as const;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const now = new Date();
 
-  return routes.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${siteUrl}${route.path}`,
     lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+
+  const products = await getProducts();
+  const productEntries: MetadataRoute.Sitemap = products.map((product) => ({
+    url: `${siteUrl}/product/${encodeURIComponent(product.id)}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...productEntries];
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, Mail, MapPin, Check, Send, Loader2, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Check, Send, Loader2, Crown } from "lucide-react";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -45,20 +45,20 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-12 text-stone-850 animate-fadeIn mt-4">
+    <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-12 text-[#1c1917] animate-fadeIn">
       
       {/* Header */}
       <section className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-extrabold tracking-widest uppercase">
-          <Sparkles className="w-3.5 h-3.5 fill-amber-600/30 text-amber-600" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#b88e38]/30 text-[#8c671d] text-[10px] font-bold tracking-[0.25em] uppercase font-royal shadow-xs">
+          <Crown className="w-3.5 h-3.5 text-[#b88e38]" />
           Get In Touch
         </div>
-        <h1 className="text-3xl md:text-5xl font-black tracking-tight font-serif text-stone-800">
-          Connect with <br />
-          <span className="gold-gradient-text">Naeemi Vault</span>
+        <h1 className="text-3xl md:text-5xl font-royal font-bold text-[#1c1917] tracking-wide">
+          Contact <br />
+          <span className="gold-gradient-text italic font-serif">Naeemi Fragrance</span>
         </h1>
-        <p className="text-xs md:text-sm text-stone-500 max-w-xl mx-auto leading-relaxed">
-          Have questions about custom bridal gifting collections, bulk orders, or perfume longevity? Our support team is here to assist you.
+        <p className="text-xs sm:text-sm text-[#57534e] max-w-xl mx-auto font-light leading-relaxed">
+          Have questions about our perfumes, bulk orders, or custom wedding gifting? Send us a message and we'll be happy to help.
         </p>
       </section>
 
@@ -66,151 +66,164 @@ export default function ContactPage() {
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         
         {/* Left Side: Contact Information Cards (Col 5) */}
-        <div className="md:col-span-5 space-y-5">
-          <div className="glass-panel p-6 rounded-[32px] border border-white/50 space-y-5">
-            <h3 className="font-extrabold text-[10px] uppercase tracking-widest text-stone-400">Head Office</h3>
+        <div className="md:col-span-5 space-y-5 text-left">
+          <div className="p-7 rounded-3xl bg-white border border-[#b88e38]/20 space-y-6 shadow-md">
+            <h3 className="font-royal font-bold text-xs uppercase tracking-widest text-[#8c671d] border-b border-[#b88e38]/15 pb-3">
+              Karachi Office
+            </h3>
             
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div className="flex items-start gap-4">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-700 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#faf8f5] border border-[#b88e38]/30 flex items-center justify-center text-[#8c671d] shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
-                <div className="space-y-0.5">
-                  <p className="text-[10px] font-extrabold text-stone-400 uppercase tracking-wider">Call / WhatsApp Support</p>
-                  <p className="text-xs font-bold text-stone-800">03092184760</p>
+                <div>
+                  <p className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider font-royal">
+                    WhatsApp & Phone
+                  </p>
+                  <a href="tel:03092184760" className="text-sm font-bold text-[#1c1917] hover:text-[#8c671d] transition-colors">
+                    0309 2184760
+                  </a>
+                  <p className="text-[10px] text-[#78716c]">Mon - Sat: 11 AM - 10 PM PKT</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-700 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#faf8f5] border border-[#b88e38]/30 flex items-center justify-center text-[#8c671d] shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
-                <div className="space-y-0.5">
-                  <p className="text-[10px] font-extrabold text-stone-400 uppercase tracking-wider">Email Inquiry</p>
-                  <p className="text-xs font-bold text-stone-800">naeemifragrance@gmail.com</p>
+                <div>
+                  <p className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider font-royal">
+                    Email Address
+                  </p>
+                  <a href="mailto:naeemifragrance@gmail.com" className="text-xs font-medium text-[#1c1917] hover:text-[#8c671d] transition-colors break-all">
+                    naeemifragrance@gmail.com
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-700 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#faf8f5] border border-[#b88e38]/30 flex items-center justify-center text-[#8c671d] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <div className="space-y-0.5">
-                  <p className="text-[10px] font-extrabold text-stone-400 uppercase tracking-wider">Vault Location</p>
-                  <p className="text-xs font-bold text-stone-850">Bin Qasim Town Karachi Pakistan</p>
+                <div>
+                  <p className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider font-royal">
+                    Location
+                  </p>
+                  <p className="text-xs text-[#57534e]">
+                    Bin Qasim Town, Karachi, Pakistan
+                  </p>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Interactive Google Map of Bin Qasim Town, Karachi */}
-          <div className="glass-panel p-2 rounded-[32px] border border-white/50 overflow-hidden aspect-video relative shadow-md">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115939.81432415174!2d67.24765660856018!3d24.842776882200388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb349cae20340d3%3A0xc3317769e6b4d32a!2sBin%20Qasim%20Town%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1721743516000!5m2!1sen!2s" 
-              className="w-full h-full rounded-[26px] border-0" 
-              allowFullScreen={true} 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-
-          <div className="p-5 bg-amber-500/5 border border-amber-500/10 rounded-[28px] text-[11px] text-stone-500 leading-relaxed text-center italic">
-            "We aim to respond to all inquiries via email or WhatsApp within 24 hours of submission."
+            <div className="pt-4 border-t border-[#b88e38]/15">
+              <p className="text-xs text-[#8c671d] font-serif italic">
+                "Naeemi Naam Hai Mohabbat Ka"
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Right Side: Interactive Inquiry Form (Col 7) */}
+        {/* Right Side: Inquiry Form (Col 7) */}
         <div className="md:col-span-7">
-          {success ? (
-            <div className="p-8 text-center bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-[36px] space-y-3.5 animate-fadeIn">
-              <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center mx-auto text-emerald-600">
-                <Check className="w-6 h-6 stroke-[3]" />
-              </div>
-              <h4 className="font-extrabold text-base font-serif">Inquiry Dispatched!</h4>
-              <p className="text-xs text-emerald-700 max-w-xs mx-auto leading-relaxed">
-                Thank you for reaching out. A copy of your details has been forwarded to the Naeemi care team. We will get back to you shortly.
-              </p>
-              <button 
-                onClick={() => setSuccess(false)}
-                className="text-[10px] text-emerald-800 font-bold hover:underline"
-              >
-                Send another message
-              </button>
+          <form onSubmit={handleSubmit} className="p-7 sm:p-8 rounded-3xl bg-white border border-[#b88e38]/25 space-y-4 shadow-md text-left">
+            <div className="border-b border-[#b88e38]/15 pb-3">
+              <h3 className="font-royal font-bold text-base text-[#1c1917]">Send a Message</h3>
+              <p className="text-xs text-[#57534e] font-light">We will respond within 24 hours.</p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="glass-panel p-6 rounded-[36px] border border-white/50 space-y-4">
-              <h3 className="font-extrabold text-[10px] uppercase tracking-widest text-stone-400">Direct Message</h3>
-              
-              {error && (
-                <div className="text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200/50 p-3.5 rounded-xl text-center">
-                  {error}
-                </div>
-              )}
 
-              <div className="space-y-1">
-                <label className="text-[9px] font-extrabold uppercase tracking-wider text-stone-500">Your Full Name *</label>
+            {success && (
+              <div className="p-4 bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs rounded-xl flex items-center gap-2 shadow-xs">
+                <Check className="w-4 h-4 text-emerald-600" />
+                <span>Thank you! Your message has been sent. We will get back to you shortly.</span>
+              </div>
+            )}
+
+            {error && (
+              <div className="p-4 bg-rose-50 border border-rose-300 text-rose-800 text-xs rounded-xl shadow-xs">
+                {error}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                  Full Name
+                </label>
                 <input
                   type="text"
                   required
+                  placeholder="e.g. Tariq Mehmood"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/10 shadow-sm transition-all"
+                  className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[9px] font-extrabold uppercase tracking-wider text-stone-500">Email Address *</label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/10 shadow-sm transition-all"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[9px] font-extrabold uppercase tracking-wider text-stone-500">Phone Number *</label>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                  WhatsApp / Phone
+                </label>
                 <input
                   type="tel"
                   required
+                  placeholder="e.g. 0300 1234567"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/10 shadow-sm transition-all"
+                  className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
                 />
               </div>
+            </div>
 
-              <div className="space-y-1">
-                <label className="text-[9px] font-extrabold uppercase tracking-wider text-stone-500">Your Message *</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/10 shadow-sm transition-all resize-none min-h-[90px] leading-relaxed"
-                />
-              </div>
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="e.g. tariq@gmail.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38]"
+              />
+            </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 rounded-xl gold-btn text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 mt-2"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending Scent Inquiry...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" />
-                    Send Message
-                  </>
-                )}
-              </button>
-            </form>
-          )}
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-bold text-[#78716c] uppercase tracking-wider block font-royal">
+                Your Message
+              </label>
+              <textarea
+                required
+                rows={4}
+                placeholder="Write your message or inquiry here..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="w-full px-4 py-2.5 text-xs bg-[#faf8f5] border border-[#b88e38]/30 rounded-xl text-[#1c1917] placeholder-[#78716c] focus:outline-none focus:border-[#b88e38] resize-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-3.5 rounded-xl gold-btn font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md text-white disabled:opacity-50"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                  <span>Sending Message...</span>
+                </>
+              ) : (
+                <>
+                  <Send className="w-3.5 h-3.5 text-white" />
+                  <span>Send Message</span>
+                </>
+              )}
+            </button>
+          </form>
         </div>
+
       </section>
 
     </div>

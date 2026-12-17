@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Montserrat, Cinzel } from "next/font/google";
 import "./globals.css";
 import { AdminProvider } from "@/context/AdminContext";
 import { CustomerProvider } from "@/context/CustomerContext";
@@ -6,17 +7,39 @@ import { CartProvider } from "@/context/CartContext";
 import { LayoutWrapper } from "@/components/LayoutWrapper";
 import { getSiteUrl } from "@/lib/site-url";
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Naeemi Fragrance | Premium Perfume Store",
-    template: "%s | Naeemi Fragrance",
+    default: "NAEEMI FRAGRANCE | Luxury Perfumes & Pure Attars",
+    template: "%s | NAEEMI FRAGRANCE",
   },
-  description: "Naeemi Naam Hai Mohabbat Ka. Discover exotic Ouds, floral perfumes, and luxury fragrances.",
-  keywords: "perfume store, nextjs, naeemi fragrance, oud, premium scent, mobile fragrance app",
-  applicationName: "Naeemi Fragrance",
+  description: "Naeemi Naam Hai Mohabbat Ka. Discover handcrafted pure attars, rich aged ouds, and long-lasting luxury perfumes.",
+  keywords: "luxury perfume, naeemi fragrance, oud, pure attar, extrait de parfum",
+  applicationName: "NAEEMI FRAGRANCE",
   authors: [{ name: "Naeemi Fragrance" }],
   creator: "Naeemi Fragrance",
   publisher: "Naeemi Fragrance",
@@ -26,25 +49,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Naeemi Fragrance",
-    title: "Naeemi Fragrance | Premium Perfume Store",
-    description: "Naeemi Naam Hai Mohabbat Ka. Discover exotic Ouds, floral perfumes, and luxury fragrances.",
-    images: [{ url: "/heroimg.webp", width: 1200, height: 630, alt: "Naeemi Fragrance premium perfume bottle" }],
+    siteName: "NAEEMI FRAGRANCE",
+    title: "NAEEMI FRAGRANCE | Luxury Perfumes & Pure Attars",
+    description: "Naeemi Naam Hai Mohabbat Ka. Discover handcrafted pure attars, rich aged ouds, and long-lasting luxury perfumes.",
+    images: [{ url: "/heroimg.webp", width: 1200, height: 630, alt: "NAEEMI FRAGRANCE luxury perfume bottle" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Naeemi Fragrance | Premium Perfume Store",
-    description: "Naeemi Naam Hai Mohabbat Ka. Discover exotic Ouds, floral perfumes, and luxury fragrances.",
+    title: "NAEEMI FRAGRANCE | Luxury Perfumes & Pure Attars",
+    description: "Naeemi Naam Hai Mohabbat Ka. Discover handcrafted pure attars, rich aged ouds, and long-lasting luxury perfumes.",
     images: ["/heroimg.webp"],
   },
   icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
+    icon: "/site-logo.jpeg",
+    apple: "/site-logo.jpeg",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d4af37",
+  themeColor: "#b88e38",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -57,8 +80,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col pb-24 md:pb-0 bg-[#faf7f2]">
+    <html lang="en" className={`h-full light ${montserrat.variable} ${cormorant.variable} ${cinzel.variable} antialiased`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col pb-20 md:pb-0 bg-[#faf8f5] text-[#1c1917] selection:bg-[#b88e38]/20 selection:text-[#1c1917] overflow-x-hidden">
         <AdminProvider>
           <CustomerProvider>
             <CartProvider>

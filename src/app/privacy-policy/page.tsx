@@ -1,96 +1,266 @@
-"use client";
-
 import React from "react";
-import { FileText, Shield, Key, Sparkles, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Key, Lock, FileText, MessageCircle, Phone, Mail, CheckCircle2 } from "lucide-react";
+import { ClientCareNav } from "@/components/ClientCareNav";
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-8 text-stone-850 animate-fadeIn mt-4">
-      {/* Header */}
-      <section className="text-center space-y-3 pb-4 border-b border-stone-200/40">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-800 text-[10px] font-extrabold tracking-widest uppercase">
-          <FileText className="w-3.5 h-3.5 text-amber-600" />
-          Legal Specifications
-        </div>
-        <h1 className="text-3xl md:text-5xl font-black tracking-tight font-serif text-stone-800">
-          Terms of Service & <span className="gold-gradient-text">Privacy Policy</span>
-        </h1>
-        <p className="text-xs md:text-sm text-stone-500 max-w-xl mx-auto leading-relaxed">
-          How we safeguard your personal profiles, shipping logs, and transactional records.
-        </p>
-      </section>
+    <div className="max-w-4xl mx-auto py-4 sm:py-10 text-[#1c1917] animate-fadeIn">
+      {/* Client Care Top Navigation */}
+      <ClientCareNav currentPageTitle="Terms & Privacy Policy" />
 
-      {/* Grid Content */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-4">
-        {/* Left Side: Policy Cards */}
-        <div className="md:col-span-4 space-y-4">
-          <div className="glass-panel p-5 rounded-[28px] border border-white/50 space-y-4 shadow-sm">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-700 shrink-0">
-                <Shield className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[9px] font-extrabold text-stone-400 uppercase tracking-wider">Data Safety</p>
-                <p className="text-xs font-bold text-stone-800">100% Encrypted</p>
-              </div>
+      {/* Main Unified Luxury Editorial Document */}
+      <article className="bg-white rounded-2xl sm:rounded-3xl border border-[#b88e38]/25 p-4 sm:p-8 md:p-12 shadow-lg space-y-6 sm:space-y-10">
+        
+        {/* Document Header */}
+        <header className="text-center space-y-3 sm:space-y-4 pb-6 sm:pb-8 border-b border-[#b88e38]/20">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#faf8f5] border border-[#b88e38]/30 text-[#8c671d] text-[9.5px] sm:text-[10px] font-bold tracking-[0.18em] uppercase font-royal shadow-2xs">
+            <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#b88e38]" />
+            Privacy & Terms
+          </div>
+          <h1 className="text-xl sm:text-3xl md:text-5xl font-royal font-bold tracking-wide text-[#1c1917] leading-tight">
+            Terms of Service & <span className="gold-gradient-text font-serif italic">Privacy Policy</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-[#57534e] max-w-xl mx-auto font-light leading-relaxed px-1 sm:px-0">
+            How we protect your personal information, handle your orders safely, and keep your data secure.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1 text-[10px] sm:text-[11px] text-[#78716c] pt-1">
+            <span className="whitespace-nowrap font-medium">100% Confidential</span>
+            <span className="text-[#b88e38]/50">•</span>
+            <span className="whitespace-nowrap font-medium">Zero Third-Party Sharing</span>
+            <span className="text-[#b88e38]/50">•</span>
+            <span className="whitespace-nowrap font-medium">Last Updated: Nov 2026</span>
+          </div>
+        </header>
+
+        {/* Quick Highlights Summary Bar (Cohesive Grid with Fine Gold Borders) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 p-2.5 sm:p-5 rounded-2xl bg-[#faf8f5] border border-[#b88e38]/25">
+          <div className="p-2.5 sm:p-4 rounded-xl bg-white border border-[#b88e38]/15 space-y-1 sm:space-y-1.5 text-center sm:text-left shadow-2xs flex flex-col justify-between">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#f5efe6] text-[#8c671d] flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5" />
             </div>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-700 shrink-0">
-                <Key className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[9px] font-extrabold text-stone-400 uppercase tracking-wider">Privacy Access</p>
-                <p className="text-xs font-bold text-stone-800">Secure JWT Session</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-700 shrink-0">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[9px] font-extrabold text-stone-400 uppercase tracking-wider">Third-Party Sharing</p>
-                <p className="text-xs font-bold text-stone-800">Never Shared / Sold</p>
-              </div>
+            <div>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide sm:tracking-wider text-[#78716c] font-royal leading-tight">Data Privacy</p>
+              <p className="text-[11px] sm:text-xs font-bold text-[#1c1917] leading-tight mt-0.5">Never Sold or Shared</p>
             </div>
           </div>
 
-          <div className="p-5 bg-amber-500/5 border border-amber-500/10 rounded-[28px] text-[11px] text-stone-500 leading-relaxed text-center italic">
-            "Your secure checkout logs are purged and kept strictly within our protected databases."
+          <div className="p-2.5 sm:p-4 rounded-xl bg-white border border-[#b88e38]/15 space-y-1 sm:space-y-1.5 text-center sm:text-left shadow-2xs flex flex-col justify-between">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#f5efe6] text-[#8c671d] flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+              <Key className="w-3.5 h-3.5" />
+            </div>
+            <div>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide sm:tracking-wider text-[#78716c] font-royal leading-tight">Password Safety</p>
+              <p className="text-[11px] sm:text-xs font-bold text-[#1c1917] leading-tight mt-0.5">Securely Encrypted</p>
+            </div>
+          </div>
+
+          <div className="p-2.5 sm:p-4 rounded-xl bg-white border border-[#b88e38]/15 space-y-1 sm:space-y-1.5 text-center sm:text-left shadow-2xs flex flex-col justify-between">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#f5efe6] text-[#8c671d] flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+              <Lock className="w-3.5 h-3.5" />
+            </div>
+            <div>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide sm:tracking-wider text-[#78716c] font-royal leading-tight">Login Security</p>
+              <p className="text-[11px] sm:text-xs font-bold text-[#1c1917] leading-tight mt-0.5">Protected Sessions</p>
+            </div>
+          </div>
+
+          <div className="p-2.5 sm:p-4 rounded-xl bg-white border border-[#b88e38]/15 space-y-1 sm:space-y-1.5 text-center sm:text-left shadow-2xs flex flex-col justify-between">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#f5efe6] text-[#8c671d] flex items-center justify-center mx-auto sm:mx-0 shrink-0">
+              <FileText className="w-3.5 h-3.5" />
+            </div>
+            <div>
+              <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide sm:tracking-wider text-[#78716c] font-royal leading-tight">Data Control</p>
+              <p className="text-[11px] sm:text-xs font-bold text-[#1c1917] leading-tight mt-0.5">Delete Any Time</p>
+            </div>
           </div>
         </div>
 
-        {/* Right Side: Detailed Copy */}
-        <div className="md:col-span-8 space-y-6 text-xs text-stone-600 leading-relaxed">
-          <div className="glass-panel p-6 rounded-[32px] border border-white/50 space-y-4">
-            <h3 className="text-sm font-extrabold text-stone-800 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-600" />
-              1. Privacy Commitment
+        {/* Editorial Sections (Continuous, Structured Flow) */}
+        <div className="space-y-6 sm:space-y-10 text-xs sm:text-sm text-[#57534e] leading-relaxed">
+          
+          {/* Section 01 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">01.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Your Privacy Matters
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                At Naeemi Fragrance, protecting your personal privacy is our responsibility. We never sell, rent, or share your personal details, phone numbers, or order records with any third-party marketing companies or advertising networks.
+              </p>
+              <p>
+                Your information is used only to process your orders, deliver your packages via courier, provide customer support, and send you shipment updates.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 02 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">02.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Information We Collect
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                When you browse our catalog, register an account, or complete a checkout, we collect essential operational data:
+              </p>
+              <div className="space-y-2 pt-1">
+                <div className="p-3 sm:p-3.5 rounded-xl bg-[#faf8f5] border border-[#b88e38]/15 flex items-start gap-2.5 sm:gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#8c671d] shrink-0 mt-0.5" />
+                  <span className="text-[11px] sm:text-xs">
+                    <strong>Identity & Contact:</strong> Full recipient name, active mobile contact number, and verified email address for order notifications.
+                  </span>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-xl bg-[#faf8f5] border border-[#b88e38]/15 flex items-start gap-2.5 sm:gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#8c671d] shrink-0 mt-0.5" />
+                  <span className="text-[11px] sm:text-xs">
+                    <strong>Delivery Address:</strong> Full address, city, and delivery instructions shared only with our trusted courier services (TCS / Leopards / Call Courier).
+                  </span>
+                </div>
+                <div className="p-3 sm:p-3.5 rounded-xl bg-[#faf8f5] border border-[#b88e38]/15 flex items-start gap-2.5 sm:gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#8c671d] shrink-0 mt-0.5" />
+                  <span className="text-[11px] sm:text-xs">
+                    <strong>Order Records:</strong> Selected perfumes, bottle sizes, and order history.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 03 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">03.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Payment Verification & Transaction Security
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                We do not collect, process, or store credit card PINs, CVV codes, or net-banking credentials on our servers.
+              </p>
+              <p>
+                For advance bank transfers, JazzCash, or EasyPaisa remittances, screenshot slips uploaded during checkout are stored in restricted-access internal storage, verified manually by our finance manager, and archived solely for fiscal accountability.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 04 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">04.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Account Architecture & Cryptographic Safeguards
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                All customer passwords are cryptographically salted and hashed using the industry-standard <code>bcryptjs</code> algorithm before being recorded in our database. Neither administrators nor employees can read your plain-text password.
+              </p>
+              <p>
+                Web sessions and API communications are fortified with HTTPS/TLS encryption and signed with tamper-proof JSON Web Tokens (JWT) adhering to modern web security benchmarks.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 05 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">05.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Terms of Service
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                By using our website and placing orders, you agree to:
+              </p>
+              <ul className="space-y-2 text-xs">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8c671d] shrink-0" />
+                  <span>Provide accurate name, active mobile number, and complete delivery address.</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8c671d] shrink-0" />
+                  <span>Pay the courier upon delivery for Cash on Delivery (COD) orders.</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8c671d] shrink-0" />
+                  <span>Respect all copyright, logos, photos, and brand names of Naeemi Fragrance.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* Section 06 */}
+          <section className="space-y-2 sm:space-y-3">
+            <div className="flex items-baseline gap-2 sm:gap-3">
+              <span className="font-royal text-sm sm:text-lg font-bold text-[#8c671d]">06.</span>
+              <h2 className="font-royal font-bold text-sm sm:text-lg text-[#1c1917] tracking-wide">
+                Account Deletion & Data Rights
+              </h2>
+            </div>
+            <div className="pl-4 sm:pl-8 space-y-2.5 sm:space-y-3 border-l border-[#b88e38]/20">
+              <p>
+                You have full control over your personal data. At any time, you can request to edit or permanently delete your account, address, and order history.
+              </p>
+              <p>
+                To delete your account, you can do so directly from your profile settings, or simply send us a message on WhatsApp or email.
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        {/* Brand Pledge Callout Box */}
+        <div className="p-4 sm:p-7 rounded-2xl bg-gradient-to-r from-[#faf8f5] via-white to-[#faf8f5] border-l-4 border-[#b88e38] border-y border-r border-[#b88e38]/25 space-y-2 text-left shadow-2xs">
+          <p className="text-xs sm:text-sm text-[#1c1917] font-serif italic leading-relaxed">
+            &ldquo;Aapka data aur privacy hamare paas amanat hai. Hum har customer ke aitemad ki hifazat ko ibadat samajhte hain.&rdquo;
+          </p>
+          <p className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-widest text-[#8c671d] font-royal">
+            — Naeemi Fragrance Executive Board
+          </p>
+        </div>
+
+        {/* Need Help / Support Footer */}
+        <footer className="pt-6 sm:pt-8 border-t border-[#b88e38]/20 text-center space-y-4">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#faf8f5] border border-[#b88e38]/30 flex items-center justify-center mx-auto text-[#8c671d]">
+            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-royal font-bold text-sm sm:text-base text-[#1c1917]">
+              Questions About Our Privacy Policy?
             </h3>
-            <p>
-              Naeemi Fragrance is dedicated to protecting customer privacy. We collect billing names, shipping addresses, verified emails, and contact numbers strictly to process and deliver orders. All session cookie logs are verified via high-entropy JSON Web Tokens (JWT).
+            <p className="text-[11px] sm:text-xs text-[#57534e] font-light max-w-md mx-auto">
+              Our team is happy to answer any questions about our privacy practices, security, or your account.
             </p>
           </div>
 
-          <div className="glass-panel p-6 rounded-[32px] border border-white/50 space-y-4">
-            <h3 className="text-sm font-extrabold text-stone-800">2. Customer Account Safety</h3>
-            <p>
-              When you register an account on our app, all password hashes are processed using state-of-the-art secure hashing algorithms (`bcryptjs`). We do not have access to your plain-text passwords. You can permanently delete your profile record and checkout histories at any time from your profile dashboard shipping settings.
-            </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 pt-2">
+            <a
+              href="https://wa.me/923092184760"
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl gold-btn text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm"
+            >
+              <Phone className="w-3.5 h-3.5 text-white" />
+              <span>WhatsApp Support (0309 2184760)</span>
+            </a>
+            <a
+              href="mailto:naeemifragrance@gmail.com"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#b88e38]/40 hover:border-[#b88e38] bg-white text-[#1c1917] text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#8c671d]" />
+              <span>Email Support</span>
+            </a>
           </div>
+        </footer>
 
-          <div className="glass-panel p-6 rounded-[32px] border border-white/50 space-y-4">
-            <h3 className="text-sm font-extrabold text-stone-800">3. Terms of Service</h3>
-            <p>
-              By accessing the Naeemi Fragrance platform and placing orders, you agree to:
-            </p>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>Provide accurate recipient names, active mobile contacts, and valid shipping addresses.</li>
-              <li>Acknowledge that payment slips uploaded for bank or mobile wallet transactions are verified manually before packaging and dispatch.</li>
-              <li>Agree that cash-on-delivery payments must be handed over to the logistics representative in full upon order delivery.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
   );
 }
